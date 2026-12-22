@@ -126,7 +126,7 @@
   }
   // the basket's own collage: one picture per piece, in the order they were dropped in
   // a loose pile: the first ones sit low and big at the back, later ones land on top, tilted, overlapping
-  const PILE = [[17,4,66,-5],[2,6,52,10],[46,5,52,-10],[12,22,48,6],[40,24,48,-4],[56,30,42,10],[2,34,44,-12],[28,40,46,8],[12,46,42,-6],[50,44,42,14]];   // left, bottom, width, tilt: the first ones rest on the floor, later ones pile up and stick out over the rim
+  const PILE = [[17,9,64,-5],[4,11,50,10],[46,10,50,-10],[12,22,48,6],[40,24,48,-4],[56,30,42,10],[2,34,44,-12],[28,40,46,8],[12,46,42,-6],[50,44,42,14]];   // left, bottom, width, tilt: the first ones rest on the floor, later ones pile up and stick out over the rim
   const imgOf = x => { const d = INFO[x.p] || {colors:[]}, c = d.colors[x.c || 0]; return 'assets/' + (c && d.colors.length > 1 ? c[2] : 'p_' + x.p + '_a') + '.webp'; };
   const keyOf = x => x.p + '|' + x.size + '|' + (x.c || 0);
   let order = [], drawn = 0;

@@ -150,11 +150,11 @@ body.dragging .chase{opacity:0!important}
 .basket > img{display:block;width:100%;height:auto;pointer-events:none}
 /* the same basket twice: the whole thing behind the items, and only its front face (rim edge down) in front of them */
 .basket > .bk-back{position:relative;z-index:0;filter:brightness(.78)}
-.basket > .bk-front{position:absolute;inset:0;z-index:2;clip-path:polygon(1% 41%,99% 41%,96% 70%,94% 100%,6% 100%,4% 70%)}
+.basket > .bk-front{position:absolute;inset:0;z-index:2;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 .basket{filter:drop-shadow(0 24px 30px rgba(0,0,0,.22))}
 body.basket-on .basket{opacity:1;transform:none;pointer-events:auto}
 body.basket-on .room.merch .title{opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .35s,transform .45s}
-.bk-items{position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:polygon(0% -60%,100% -60%,97% 42%,90% 93%,10% 93%,3% 42%)}
+.bk-items{position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:polygon(0% -60%,100% -60%,97% 42%,85% 94%,15% 94%,3% 42%)}
 /* inside the basket it's darker: a shade under the rim makes the pieces sit in it, not behind it */
 .bk-items img{position:absolute;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:brightness(.9) drop-shadow(0 4px 5px rgba(0,0,0,.35));animation:bkin .55s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes bkin{from{transform:translateY(-120%) rotate(var(--r)) scale(.6);opacity:0}to{transform:rotate(var(--r));opacity:1}}
@@ -185,7 +185,7 @@ body.co-on .strip-floor,body.co-on .bar,body.co-on .logo,body.co-on .sideb,body.
 .co-items{position:absolute;inset:0}
 .co-bkc{position:fixed;z-index:1;display:block;padding:0;border:0;background:none;transition:left .75s cubic-bezier(.65,0,.25,1),top .75s cubic-bezier(.65,0,.25,1),width .75s cubic-bezier(.65,0,.25,1),height .75s cubic-bezier(.65,0,.25,1);filter:drop-shadow(0 30px 40px rgba(0,0,0,.25))}
 .co-bkc > img{display:block;width:100%;height:auto}
-.co-bkc > .bk-front{position:absolute;inset:0;z-index:2;clip-path:polygon(1% 41%,99% 41%,94% 100%,6% 100%)}
+.co-bkc > .bk-front{position:absolute;inset:0;z-index:2;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 .co-bkc > .bk-back{position:relative;filter:brightness(.78)}
 .co-bkc .bk-items{transition:opacity .35s}
 .co-bkc.empty .bk-items{opacity:0}
