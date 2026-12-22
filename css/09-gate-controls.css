@@ -1,0 +1,51 @@
+/* gate: smoke + sound question */
+body.gated .floor,body.gated .bar,body.gated .logo,body.gated .progress,body.gated .edtoggle{visibility:visible}
+.gate{position:fixed;inset:0;z-index:100;pointer-events:auto}
+.gate::before{content:"";position:absolute;inset:0;background:#0d0e0c;transition:transform 2.6s cubic-bezier(.6,0,.3,1) .3s,opacity 2.6s ease .3s}
+.gate.lift{pointer-events:none}
+.gate.lift::before{transform:translateY(-100%);opacity:.0}
+.gate canvas{position:absolute;inset:0;width:100%;height:100%}
+.ask{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,90vw);text-align:center;color:var(--white);padding:0;transition:opacity .6s,transform .9s cubic-bezier(.7,0,.3,1)}
+.gate.lift .ask{opacity:0;transform:translate(-50%,-80%)}
+.ask img{width:120px;margin:0 auto 18px}
+.ask p{margin:0 0 24px;font-size:22px;line-height:1.35;font-weight:800;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.ask .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ask button{min-height:52px;border-radius:999px;padding:0 26px;font-family:'Space Mono','Heebo',monospace;font-weight:700;font-size:13px;cursor:pointer;border:0;background:var(--white);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.ask button.yes{background:var(--volt);border-color:var(--volt);color:var(--ink)}
+.ask button:focus{outline:none}
+.ask button:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+.spk{position:fixed;left:28px;bottom:26px;z-index:45;padding:6px 0;border:0;background:none;color:inherit;display:flex;align-items:center;cursor:pointer}
+.spk[hidden]{display:none}
+.spk svg{width:14px;height:14px}
+/* the corner controls take the bar's colour, like CART */
+.sideb,.spk{color:#fff;transition:color .5s}
+body:has(.bar[data-theme=light]) .sideb,body:has(.bar[data-theme=light]) .spk{color:var(--ink)}
+body.bs .sideb,body.bs .spk{color:#fff!important}
+.sideb:hover,.spk:hover,.sideb:focus-visible,.spk:focus-visible{opacity:.7}
+.sideb:focus-visible,.spk:focus-visible,.sideb:focus,.spk:focus{outline:none}
+.spk .on{display:none}.spk[aria-pressed=true] .on{display:block}.spk[aria-pressed=true] .off{display:none}
+@keyframes pulse{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.35)}}
+@media (hover:none),(max-width:760px){
+ .chase{display:none}
+ .tapbtn{display:flex;position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:45;border:0;background:var(--volt);color:var(--ink);font-family:'Space Mono','Heebo',monospace;font-weight:700;font-size:13px;padding:0 24px;min-height:52px;border-radius:999px;align-items:center;gap:10px;transition:opacity .3s}
+ .tapbtn[hidden]{display:none}
+ body.down .tapbtn{opacity:0;pointer-events:none}
+}
+@media (max-width:760px){
+ .bar{padding:10px 14px}
+ .bar nav{display:none}
+ .bar .cart{right:14px;top:22px}
+ .fall{width:calc(60vw * var(--wiz,1));top:56%}
+ .logo{width:calc(28vw * var(--lg,1));top:16px}
+ .idea{width:300vw}.merch{width:100vw}.runs{width:340vw}.after{width:310vw}
+ .title{font-size:11vh}
+ .nd{grid-template-columns:1fr}
+ .tl::before,.tl .fill{left:8px}
+ .tl li{grid-template-columns:1fr;padding-left:36px}
+ .tl li::after{left:2px}
+ .tl li.now::after{left:-2px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .c > img{opacity:1;transform:none}
+}

@@ -1,0 +1,34 @@
+/* collage editor */
+.edtoggle{position:fixed;right:20px;bottom:44px;z-index:60;border:0;background:var(--white);color:var(--ink);font-family:'Space Mono','Heebo',monospace;font-weight:700;font-size:12px;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+body.editing .edtoggle{display:none}
+body.down .edtoggle{display:none}
+.ed{position:fixed;right:20px;bottom:44px;z-index:60;width:300px;max-height:calc(100vh - 120px);overflow:auto;background:var(--white);color:var(--ink);border-radius:20px;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);font-size:14px;display:none}
+body.editing .ed{display:block}
+.ed.left{right:auto;left:20px}
+.ed.moved,.ed.moved.left{right:auto;bottom:auto}
+.ed-grip{cursor:grab;user-select:none;touch-action:none}
+.ed-grip:active{cursor:grabbing}
+.ed h4{margin:0 0 4px;font-size:16px;font-weight:900;text-transform:uppercase}
+.ed .hint{margin:0 0 12px;color:#55584f;font-size:12px;line-height:1.45}
+.ed label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-top:8px}
+.ed label span{font-family:'Space Mono','Heebo',monospace;direction:ltr}
+.ed button{font-family:'Heebo','Archivo',sans-serif!important;font-size:12px!important}
+.ed input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.ed .row2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ed button{border:1.5px solid var(--ink);background:var(--white);color:var(--ink);border-radius:999px;min-height:36px;padding:0 12px;font-family:'Space Mono','Heebo',monospace;font-size:11px;cursor:pointer}
+.ed button.solid{background:var(--ink);color:var(--white)}
+.ed button.volt{background:var(--volt);border-color:var(--volt)}
+.ed .selbox[hidden]{display:none}
+.ed .note{font-family:'Space Mono','Heebo',monospace;font-size:11px;margin-top:10px;min-height:1.3em;color:#3a3c37}
+.tray{display:none;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.tray.on{display:grid}
+.tray button{min-height:0;padding:4px;border-radius:10px;aspect-ratio:1;display:grid;place-items:center;background:var(--chrome);border:1.5px solid transparent}
+.tray button:hover{border-color:var(--ink)}
+.tray img{max-width:100%;max-height:100%}
+body.editing .chase{display:none}
+body.editing .room .c,body.editing .room .title{pointer-events:auto;cursor:grab;touch-action:none}
+body.editing .room .c > img{animation:none;translate:none}
+body.editing .room .c:hover,body.editing .room .title:hover{outline:1.5px dashed var(--volt);outline-offset:2px}
+body.editing .room .sel{outline:2.5px solid var(--volt)!important;outline-offset:2px}
+body.editing .room{cursor:default}
+@media (hover:none){.edtoggle{display:none}}

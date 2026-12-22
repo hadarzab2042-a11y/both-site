@@ -1,0 +1,79 @@
+/* ---------- the record studio: the vinyl grows into half a disc on the left; turn it to set the tempo ---------- */
+.rs{position:fixed;inset:0;z-index:95;color:#ECEDEA;overflow:hidden}
+.rs[hidden]{display:none}
+.rs::before{content:"";position:absolute;inset:0;background:#121311;opacity:0;transition:opacity .9s}
+.rs::after{content:"";position:absolute;inset:0;background:url(../assets/tattoo_bg.webp) repeat;background-size:auto 100vh;filter:invert(1);opacity:0;transition:opacity .9s .15s;pointer-events:none}
+.rs.on::before{opacity:1}.rs.on::after{opacity:.14}
+.rs-rec{object-fit:contain;aspect-ratio:1;position:fixed;z-index:2;cursor:grab;touch-action:none;user-select:none;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6));transition:left .85s cubic-bezier(.65,0,.25,1),top .85s cubic-bezier(.65,0,.25,1),width .85s cubic-bezier(.65,0,.25,1),height .85s cubic-bezier(.65,0,.25,1)}
+.rs-rec.tw{transition-property:left,top,width,height,transform;transition-duration:1.1s;transition-timing-function:cubic-bezier(.65,0,.25,1)}
+.rs-rec:active{cursor:grabbing}
+.rs-hint{position:fixed;z-index:3;pointer-events:none;opacity:0;transition:opacity .4s}
+.rs.ready.s1 .rs-hint{opacity:1}
+.rs.ready.hinted .rs-hint{opacity:0;transition:opacity 1.2s}
+.rs-hint svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rs-hint .sw{transform-origin:50px 50px;animation:rssweep 2.4s cubic-bezier(.45,0,.55,1) infinite}
+.rs-hint path{fill:none;stroke:var(--volt);stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+/* the green arc rides up and down the edge: move the mouse up and down on the record */
+@keyframes rssweep{0%,100%{rotate:0deg}25%{rotate:-16deg}75%{rotate:16deg}}
+.rs-hint svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* the WEAR BOTH pulse, but it starts at the middle of the record's edge and runs up and down it,
+   getting bolder towards the ends: the way to move the record */
+.rs-hint path{fill:none;stroke:var(--volt);stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:0;animation:rswave 1.8s ease-out infinite}
+@keyframes rswave{0%{opacity:0}12%{opacity:1}55%{opacity:.9}100%{opacity:0}}
+/* the same pulsing outline as WEAR BOTH: the edge of the record echoes outwards — this is the thing to turn */
+.rs-hint i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--volt);opacity:0;animation:tpulse 1.6s ease-out infinite}
+.rs-hint i:nth-child(2){animation-delay:.8s}
+@keyframes rsflow{to{stroke-dashoffset:-40}}
+.rs-panel{position:absolute;z-index:3;left:calc(var(--rsR) + 8vw);right:6vw;top:0;bottom:0;display:flex;align-items:center;opacity:0;transform:translateX(30px);transition:opacity .5s .9s,transform .6s .9s cubic-bezier(.2,.9,.25,1)}
+.rs.on .rs-panel{opacity:1;transform:none}
+.rs-step.s1{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:9vh 0 8vh}
+.rs-step.s1[hidden]{display:none}
+.rs-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.rs-num b{display:block;font:900 clamp(80px,12vw,180px)/.85 'Archivo Black','Archivo',sans-serif;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+.rs-num span{display:block;margin-top:12px;font:700 12px 'Space Mono','Heebo',monospace;letter-spacing:.16em;color:#bdbeb9}
+.rs-num em{font-style:normal;color:var(--volt)}
+/* under the pace: PACE /KM on the left, the kind of run on the right, both on the number's edges */
+.rs-pc{display:inline-block}
+.rs-pc span{display:flex;justify-content:space-between;gap:24px}
+.rs-pc i{font-style:normal}
+.rs-bk{background:none;border:0;padding:0 14px 0 0;color:var(--volt);font:400 20px/1 'Space Mono','Heebo',monospace;cursor:pointer;vertical-align:-2px;transition:transform .2s}
+.rs-bk:hover{transform:translateX(-4px)}
+.rs-step{width:100%}
+.rs-step[hidden]{display:none}
+.rs-k{margin:0 0 22px;font:700 12px 'Space Mono','Heebo',monospace;letter-spacing:.16em;color:var(--volt)}
+.rs-k2{margin-top:0}
+.rs-nums b{display:block;font:900 clamp(80px,12vw,180px)/.85 'Archivo Black','Archivo',sans-serif;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+.rs-nums span{display:block;margin-top:10px;font:700 12px 'Space Mono','Heebo',monospace;letter-spacing:.16em;color:#bdbeb9}
+.rs-act{display:flex;gap:12px;margin-top:40px}
+.rs-next,.rs-save{height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--volt);color:#121311;font:900 18px 'Archivo',sans-serif;text-transform:uppercase;cursor:pointer;transition:transform .2s}
+.rs-next:hover,.rs-save:hover{transform:scale(1.05)}
+/* the main button never moves: same spot, bottom right of the panel, on every step */
+.rs-panel .rs-next,.rs-panel .rs-save{position:absolute;right:0;bottom:8vh;min-width:190px}
+.rs-act{margin-top:0}
+.rs-songs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;max-height:56vh;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+/* no scroll bar in the studio, ever (the list still scrolls with the wheel if it's long) */
+.rs *{scrollbar-width:none}
+.rs ::-webkit-scrollbar{display:none;width:0;height:0}
+.rs-songs li{display:flex;align-items:center;gap:14px;padding:8px;border-radius:14px;background:rgba(236,237,234,.06);opacity:0;transform:translateY(14px);animation:rsin .5s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes rsin{to{opacity:1;transform:none}}
+.rs-songs .cover{width:54px;height:54px;padding:6px}
+.rs-songs h4{margin:0;font:900 16px/1.1 'Archivo',sans-serif;text-transform:uppercase}
+.rs-songs small{display:block;margin-top:3px;font:11px 'Space Mono','Heebo',monospace;color:#bdbeb9}
+.rs-songs .bp{margin-left:auto;font:900 20px 'Archivo',sans-serif}
+.rs-songs button{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid #ECEDEA;background:none;color:#ECEDEA;font-size:22px;cursor:pointer}
+.rs-songs li.on{background:rgba(200,240,35,.12)}
+.rs-songs li.on button{background:var(--volt);border-color:var(--volt);color:#121311;font-size:17px}
+.rs-list{margin:0;padding:0 0 0 1.4em;font:900 clamp(18px,1.8vw,26px)/1.45 'Archivo',sans-serif;text-transform:uppercase}
+.rs-list li::marker{color:var(--volt);font-family:'Space Mono','Heebo',monospace;font-size:.6em}
+.rs-list small{font:12px 'Space Mono','Heebo',monospace;color:#bdbeb9;margin-left:10px;text-transform:none}
+.rs-exp{display:flex;gap:10px;flex-wrap:wrap}
+.rs-or{margin:34px 0 8px;font:700 22px/1 'Space Mono','Heebo',monospace;letter-spacing:.16em;color:var(--volt);-webkit-text-stroke:.6px var(--volt)}
+.rs-exp{gap:14px}
+.rs-exp button{width:56px;height:56px;padding:0;display:grid;place-items:center;border-radius:50%;border:1.5px solid #ECEDEA;background:none;color:#ECEDEA;cursor:pointer;transition:background .2s,color .2s}
+.rs-exp button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rs-exp button:hover{background:#ECEDEA;color:#121311}
+.rs-x{position:absolute;z-index:4;top:22px;right:26px;width:44px;height:44px;border-radius:50%;border:1.5px solid #ECEDEA;background:none;color:#ECEDEA;font-size:22px;cursor:pointer}
+.rs-toast{position:absolute;z-index:5;left:50%;bottom:6vh;margin:0;transform:translate(-50%,20px);background:var(--volt);color:#121311;padding:12px 22px;border-radius:999px;font:700 13px 'Space Mono','Heebo',monospace;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+.rs-toast.on{opacity:1;transform:translate(-50%,0)}
+body.rs-on .bar,body.rs-on .logo,body.rs-on .sideb,body.rs-on .spk{opacity:0;pointer-events:none;transition:opacity .4s}
+.merch .c.prod.rec.mixed::after{content:"YOUR MIX";position:absolute;right:-6%;top:calc(50% - var(--slot,10vw) * .5);z-index:2;padding:4px 8px;border-radius:999px;background:var(--volt);color:#121311;font:700 9px 'Space Mono','Heebo',monospace;letter-spacing:.1em}

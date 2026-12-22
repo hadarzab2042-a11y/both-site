@@ -1,0 +1,94 @@
+/* VOICE: a sports drop told like a night out, cocky and calm
+   IDEA: the horizontal strip is a wall of cut-outs, hints only; the words live one floor down
+   PICTURE: Wiz and the chrome BOTH falling into the centre of the first screen
+   COLOUR: ink #121311, white #FFFFFF, chrome #ECEDEA, grey #8A8D86, volt #C8F023 (the follower button, highlights)
+   TYPE: Archivo 900 caps for category titles inside the collage, Space Mono for labels and counters
+   LAYOUT: fixed bar on top, strip of collage rooms, a cursor-chasing button that opens the room below */
+:root{--ink:#121311;--ink2:#1C1E1A;--white:#FFFFFF;--chrome:#ECEDEA;--grey:#8A8D86;--volt:#C8F023}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--white);font:16px/1.5 'Archivo',Arial,sans-serif;overflow:hidden}
+img{display:block;max-width:none}
+button,input{font:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:24px;padding:14px 28px;color:#fff;pointer-events:none;transition:color .5s}
+.bar > *{pointer-events:auto}
+.bar[data-theme=light]{color:var(--ink)}
+.bar nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:4px;flex-wrap:nowrap;justify-content:center;white-space:nowrap}
+.bar nav a{color:inherit;text-decoration:none;font-family:'Space Mono','Heebo',monospace;font-size:12px;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center;gap:6px;opacity:.55;transition:opacity .25s}
+.bar nav a.on,.bar nav a:hover{opacity:1}
+.bar nav a span{opacity:.6}
+.bar nav a{position:relative}
+.bar nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:8px;height:2px;background:var(--volt);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.bar nav a.wait::after{transform:scaleX(1);transition:transform .25s linear}
+.bar .cart{font-family:'Space Mono','Heebo',monospace;font-size:12px;white-space:nowrap;position:absolute;right:28px;top:26px;background:none;border:0;color:inherit;cursor:pointer;padding:6px 0}
+.bar .cart:hover b{background:var(--volt);color:#121311;padding:0 4px;border-radius:4px}
+.progress{position:fixed;left:0;right:0;bottom:0;height:4px;z-index:40;background:rgba(138,141,134,.25)}
+.progress i{display:block;height:100%;width:0;background:var(--volt)}
+
+/* the two floors */
+:root{--peek:12vh}
+.floor{position:fixed;inset:0;transition:transform 1.1s cubic-bezier(.77,0,.18,1),top 1.1s cubic-bezier(.77,0,.18,1)}
+body.down .strip-floor{transform:translateY(calc(-100% + var(--peek)));cursor:n-resize}
+.detail-floor{--dvh:calc(100vh - var(--peek))}
+body.down .detail-floor{top:var(--peek);box-shadow:0 -14px 40px rgba(0,0,0,.18)}
+@media (max-width:700px){:root{--peek:9vh}}
+.detail-floor{transform:translateY(100%);background:var(--white);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+body.down .detail-floor{transform:none}
+
+/* strip */
+.track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior:none}
+.track::-webkit-scrollbar{display:none}
+.room{position:relative;flex:none;height:100%;cursor:pointer}
+
+.spacer{width:38vw;cursor:default}
+.spacer.s1{width:72vw}
+.spacer.s2{width:36vw}
+.spacer.s2 i{position:absolute;inset:0;background:url(../assets/tattoo_bg.webp) repeat;background-size:auto 100vh;pointer-events:none}
+.spacer.s2 .tpos{opacity:.12;-webkit-mask-image:linear-gradient(90deg,#000 8%,transparent 54%);mask-image:linear-gradient(90deg,#000 8%,transparent 54%)}
+.spacer.s2 .tneg{filter:invert(1);opacity:.16;-webkit-mask-image:linear-gradient(90deg,transparent 22%,#000 50%,#000 66%,transparent 96%);mask-image:linear-gradient(90deg,transparent 22%,#000 50%,#000 66%,transparent 96%)}
+.spacer.s1 i{position:absolute;inset:0;background:url(../assets/tattoo_bg.webp) repeat;background-size:auto 100vh;pointer-events:none}
+.spacer.s1 .tneg{filter:invert(1);opacity:.16;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 34%,#000 50%,transparent 78%);mask-image:linear-gradient(90deg,transparent 4%,#000 34%,#000 50%,transparent 78%)}
+.spacer.s1 .tpos{opacity:.12;-webkit-mask-image:linear-gradient(90deg,transparent 46%,#000 92%);mask-image:linear-gradient(90deg,transparent 46%,#000 92%)}
+.room.merch::before{-webkit-mask-image:linear-gradient(90deg,#000,#000 78%,transparent)!important;mask-image:linear-gradient(90deg,#000,#000 78%,transparent)!important}
+.room:not(.intro):not(.spacer)::before{content:"";position:absolute;inset:0;background:url(../assets/tattoo_bg.webp) repeat;background-size:auto 100vh;opacity:.12;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.runs::before{filter:invert(1);opacity:.07}
+.track{background-repeat:no-repeat;background-attachment:local}
+.sun i{display:block;aspect-ratio:1;border-radius:50%;background:var(--volt);box-shadow:0 0 80px rgba(200,240,35,.55)}
+.c > img{animation:bob var(--bd,7s) ease-in-out infinite}
+.c:nth-child(3n) > img{--bd:9s;animation-delay:-2s}.c:nth-child(3n+1) > img{--bd:6s;animation-delay:-4s}
+@keyframes bob{50%{translate:0 -9px}}
+.c{position:absolute;pointer-events:none;will-change:transform}
+.c img{width:100%;height:auto}
+.c.h img{height:100%;width:auto}
+.title{position:absolute;z-index:6;border:0;background:none;padding:0;margin:0;cursor:pointer;font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.82;font-size:min(17vh,190px);color:var(--ink);text-align:left}
+.title:focus-visible{outline:3px solid var(--volt);outline-offset:8px}
+
+/* intro */
+.intro{width:100vw;overflow:hidden}
+.intro .glow{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 40%,rgba(60,63,56,.55) 0%,transparent 70%)}
+.stars{position:absolute;inset:0;background-image:
+ radial-gradient(1.5px 1.5px at 12% 22%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 28% 66%,#fff6 50%,transparent 51%),
+ radial-gradient(1.5px 1.5px at 46% 14%,#fffa 50%,transparent 51%),radial-gradient(1px 1px at 64% 82%,#fff5 50%,transparent 51%),
+ radial-gradient(2px 2px at 82% 30%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 91% 72%,#fff6 50%,transparent 51%),
+ radial-gradient(1px 1px at 6% 86%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 48%,#fff4 50%,transparent 51%),
+ radial-gradient(1px 1px at 37% 38%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 74% 58%,#fff5 50%,transparent 51%);
+ animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.55}}
+.fall{position:absolute;left:50%;top:56%;width:calc(min(33vw,520px) * var(--wiz,1));transform:translate(-50%,-50%)}
+.fall img{width:100%}
+.faller{position:relative;filter:url(#mblur);will-change:transform}
+.faller .shoe{position:absolute;width:15%;left:0;top:0;transform-origin:50% 50%}
+body.editing .bob{animation:none}
+body.editing .faller .shoe{cursor:grab;touch-action:none}
+body.editing .faller .shoe:hover{outline:1.5px dashed var(--volt)}
+body.editing .faller .shoe.sel{outline:2.5px solid var(--volt)}
+body.editing .intro{pointer-events:auto}
+.fall .bob.landed{animation:float 6s ease-in-out infinite}
+.sky{position:absolute;inset:0;width:100%;height:100%}
+@keyframes float{50%{transform:translateY(-16px) rotate(-2deg)}}
+.logo{position:fixed;left:50%;top:22px;width:calc(min(11.5vw,180px) * var(--lg,1));transform:translateX(-50%);z-index:35;pointer-events:none;transition:opacity .5s,transform .8s cubic-bezier(.77,0,.18,1)}
+body.down .logo{opacity:0;transform:translate(-50%,-60px)}
+.logo img{width:100%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5));transition:filter .5s}
+body:has(.bar[data-theme=light]) .logo img{filter:drop-shadow(0 6px 10px rgba(0,0,0,.1))}
