@@ -49,3 +49,4 @@ body.bs .sideb,body.bs .spk{color:#fff!important}
  *,*::before,*::after{animation:none!important;transition:none!important}
  .c > img{opacity:1;transform:none}
 }
+.cart.empty{cursor:default}

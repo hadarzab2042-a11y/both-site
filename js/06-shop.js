@@ -154,6 +154,7 @@
   }
   function renderBag(){
     $('cartN').textContent = count(); $('bagN').textContent = count(); renderBasket();
+    $('cartBtn').classList.toggle('empty', !count()); $('cartBtn').setAttribute('aria-disabled', String(!count()));
     const ol = $('cartList'); ol.innerHTML = '';
     bag.forEach((x, i) => {
       const li = document.createElement('li'), d = INFO[x.p] || {sizes:[], colors:[]};
@@ -190,7 +191,12 @@
     $('cartMeta').textContent = bag.length ? count() + (count() === 1 ? ' ITEM' : ' ITEMS') + ' · BOTH BY WIZ KHALIFA' : '';
   }
   renderBag();
-  $('cartBtn').addEventListener('click', () => openRoom('merch'));
+  // CART: empty does nothing; with items it opens the checkout (from the shop, so the basket is there to grow)
+  $('cartBtn').addEventListener('click', () => {
+    if (!count() || !$('co').hidden) return;
+    const atShop = track.scrollLeft > innerWidth / 2;
+    if (atShop) openCo(); else { xfadeTo($('r-merch').offsetLeft); setTimeout(() => { if (count()) openCo(); }, 1700); }
+  });
 
   // ---- check out ----
   // the row of pieces, centred, BUY under it
