@@ -154,7 +154,9 @@ body.dragging .chase{opacity:0!important}
 .basket{filter:drop-shadow(0 24px 30px rgba(0,0,0,.22))}
 body.basket-on .basket{opacity:1;transform:none;pointer-events:auto}
 body.basket-on .room.merch .title{opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .35s,transform .45s}
-.bk-items{position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:polygon(5% -40%,95% -40%,95% 42%,92% 84%,8% 84%,5% 42%)}
+.bk-items{position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:polygon(0% -60%,100% -60%,97% 42%,93% 80%,7% 80%,3% 42%)}
+/* inside the basket it's darker: a shade under the rim makes the pieces sit in it, not behind it */
+.bk-items::after{content:"";position:absolute;left:3%;right:3%;top:40%;bottom:18%;z-index:40;background:linear-gradient(rgba(18,19,17,.38),rgba(18,19,17,.12) 45%,rgba(18,19,17,.28));pointer-events:none}
 .bk-items img{position:absolute;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28));animation:bkin .55s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes bkin{from{transform:translateY(-120%) rotate(var(--r)) scale(.6);opacity:0}to{transform:rotate(var(--r));opacity:1}}
 .bk-items img.still{animation:none;transform:rotate(var(--r))}
@@ -295,7 +297,7 @@ body.dragging .gcur{opacity:0}
 .fly.on .fl-x{opacity:1}
 .c.prod.flying{visibility:hidden}
 @media (max-width:760px){.fl-name{top:10vh;max-width:80vw}.fl-size{top:auto;bottom:30vh}.fl-q{display:none}}
-.shophint{position:fixed;left:50%;top:50%;z-index:60;margin:0;width:max-content;max-width:92vw;translate:-50% -50%;text-align:center;white-space:nowrap;font:400 clamp(28px,4.6vw,86px)/.98 'Archivo Black','Archivo',sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:var(--volt);pointer-events:none;opacity:0;scale:.96;transition:opacity .6s,scale .6s cubic-bezier(.2,.9,.25,1)}
+.shophint{position:fixed;left:50%;top:50%;z-index:60;margin:0;width:max-content;max-width:92vw;translate:-50% -50%;text-align:center;white-space:nowrap;-webkit-text-stroke:.035em var(--volt);paint-order:stroke fill;font:400 clamp(24px,3.9vw,72px)/.98 'Archivo Black','Archivo',sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:var(--volt);pointer-events:none;opacity:0;scale:.96;transition:opacity .6s,scale .6s cubic-bezier(.2,.9,.25,1)}
 .shophint.on{opacity:1;scale:1}
 /* the shop dims and softens behind the line, so it reads clean */
 .shopveil{position:fixed;inset:0;z-index:59;pointer-events:none;background:rgba(255,255,255,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .6s}

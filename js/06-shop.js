@@ -126,7 +126,7 @@
   }
   // the basket's own collage: one picture per piece, in the order they were dropped in
   // a loose pile: the first ones sit low and big at the back, later ones land on top, tilted, overlapping
-  const PILE = [[30,27.8,46,-8],[8,32.6,42,14],[50,32.6,42,-16],[20,31.0,40,6],[42,31.0,40,-4],[60,33.4,38,12],[2,28.4,38,-14],[34,28.4,38,10],[14,30.8,36,-6],[52,30.8,36,16]];   // left, top, width, tilt: bottoms rest on the floor line
+  const PILE = [[22,30,56,-8],[0,34,50,14],[46,33,50,-16],[12,16,48,6],[40,14,48,-4],[58,22,42,12],[2,8,44,-14],[28,4,46,10],[12,0,42,-6],[50,2,42,16]];   // left, top, width, tilt: the first ones fill the bottom, later ones pile up and stick out over the rim
   const imgOf = x => { const d = INFO[x.p] || {colors:[]}, c = d.colors[x.c || 0]; return 'assets/' + (c && d.colors.length > 1 ? c[2] : 'p_' + x.p + '_a') + '.webp'; };
   const keyOf = x => x.p + '|' + x.size + '|' + (x.c || 0);
   let order = [], drawn = 0;
@@ -348,13 +348,13 @@
         const r = (el.querySelector('.pa') || el).getBoundingClientRect(); if (r.right < 0 || r.left > innerWidth) return;
         const d = document.createElement('i'); d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = (r.top + r.height / 2) + 'px';
         rip.appendChild(d); setTimeout(() => d.remove(), 1800);
-      }, 150 + k * 230)));
+      }, 150 + k * 520)));
     };
     let shown = false, t = 0;
     window.hideShopHint = () => { clearTimeout(t); hint.classList.remove('on'); veil.classList.remove('on'); ripT.forEach(clearTimeout); rip.innerHTML = ''; };
     addEventListener('shop-arrive', () => {
       if (shown) return; shown = true;
-      t = setTimeout(() => { if (track.scrollLeft > innerWidth / 2 && !document.body.classList.contains('co-on')) { hint.classList.add('on'); veil.classList.add('on'); ripple(); t = setTimeout(window.hideShopHint, 3600); } }, 5000);
+      t = setTimeout(() => { if (track.scrollLeft > innerWidth / 2 && !document.body.classList.contains('co-on')) { hint.classList.add('on'); veil.classList.add('on'); ripple(); t = setTimeout(window.hideShopHint, 6600); } }, 5000);
     });
     addEventListener('pointerdown', () => { if (hint.classList.contains('on')) window.hideShopHint(); }, true);
   }
