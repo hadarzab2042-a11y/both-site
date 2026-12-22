@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOTH by Wiz Khalifa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;500;800;900&family=Heebo:wght@300;400;700;900&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/01-base.css">
+<link rel="stylesheet" href="css/02-shop-arrival.css">
+<link rel="stylesheet" href="css/03-record-studio.css">
+<link rel="stylesheet" href="css/04-pages.css">
+<link rel="stylesheet" href="css/05-side-b.css">
+<link rel="stylesheet" href="css/06-shop-cart.css">
+<link rel="stylesheet" href="css/07-sound.css">
+<link rel="stylesheet" href="css/08-editor.css">
+<link rel="stylesheet" href="css/09-gate-controls.css">
+</head>
+<body class="gated">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="mblur" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur id="mbs" stdDeviation="0 0"/></filter></svg>
+
+<!-- PARKED: The After + Join us. Taken off the strip for now; move these back before the last spacer (and the two nav links) to bring them back. -->
+<template id="parked">
+<!-- PARKED: Sound on the strip (and the soft spacers). The Sound page itself is still in the detail floor. -->
+<div class="room spacer s1" aria-hidden="true"><i class="tneg"></i><i class="tpos"></i></div>
+<div class="room spacer s2" aria-hidden="true"><i class="tpos"></i><i class="tneg"></i></div>
+<section class="room runs" id="r-runs" data-room="runs" data-name="SOUND" data-theme="dark">
+<div class="c h" style="left:1vw;top:12vh;height:52vh;transform:rotate(-7deg);z-index:1;" data-par="0.1"><img src="assets/poster_pulse.webp" alt=""></div>
+<div class="c h" style="left:14vw;top:4vh;height:90vh;transform:rotate(3deg);z-index:1;" data-par="0.05"><img src="assets/scrap_track.webp" alt=""></div>
+<div class="c h" style="left:18vw;top:10vh;height:88vh;z-index:4;" data-par="-0.06"><img src="assets/wiz_run.webp" alt=""></div>
+<div class="c" style="left:40vw;top:24vh;width:56vh;z-index:1" data-par="0.12"><div class="vinyl" style="width:100%"><img src="assets/vinyl.webp" alt=""></div></div>
+<div class="c h" style="left:44vw;top:4vh;height:60vh;z-index:3;" data-par="0.16"><img src="assets/jump.webp" alt=""></div>
+<div class="c h" style="left:76vw;top:54vh;height:38vh;transform:rotate(-8deg);z-index:1;" data-par="0.1"><img src="assets/scrap_ride.webp" alt=""></div>
+<div class="c h" style="left:82vw;top:20vh;height:80vh;z-index:4;" data-par="-0.04"><img src="assets/crew.webp" alt=""></div>
+<div class="c h" style="left:106vw;top:6vh;height:52vh;transform:rotate(6deg);z-index:1;" data-par="0.12"><img src="assets/poster_valon.webp" alt=""></div>
+<div class="c h" style="left:118vw;top:36vh;height:62vh;z-index:4;" data-par="-0.07"><img src="assets/wiz_flex.webp" alt=""></div>
+<div class="c h" style="left:136vw;top:2vh;height:44vh;z-index:2;" data-par="0.2"><img src="assets/chrome_shards.webp" alt=""></div>
+<div class="c h" style="left:142vw;top:50vh;height:40vh;transform:rotate(-5deg);z-index:2;" data-par="0.1"><img src="assets/scrap_hands.webp" alt=""></div>
+<button class="title" style="left:52vw;top:64vh" data-open="runs" data-n="02">Sound</button>
+</section>
+<div class="room spacer" aria-hidden="true"></div>
+
+<!-- PARKED: the old shop grid page -->
+<article class="page" data-page="merch-old">
+<h2>Wear<br>both.</h2>
+<p class="lede twol"><span>Made for the run and for after it.</span> <span>Every piece lives in both circles.</span></p>
+<div class="tabs" role="group" aria-label="Filter">
+<button aria-pressed="true" data-f="all">ALL</button>
+<button aria-pressed="false" data-f="wear">WEAR</button>
+<button aria-pressed="false" data-f="shades">SHADES</button>
+<button aria-pressed="false" data-f="gear">GEAR</button>
+</div>
+<div class="grid" id="grid-old">
+<article class="card" data-c="wear"><div class="pic"><span class="badge">BESTSELLER</span><img src="assets/bandana_both.webp" alt="Black bandana with chrome BOTH logo"></div><div class="row"><h3>Chrome Bandana</h3><span class="price">[PRICE]</span></div><div class="row"><div class="sizes"><span>ONE SIZE</span></div><button class="add">ADD +</button></div></article><article class="card" data-c="shades"><div class="pic"><img src="assets/g_silver.webp" alt="Silver wraparound sunglasses"></div><div class="row"><h3>Chrome Shield</h3><span class="price">[PRICE]</span></div><div class="row"><div class="sizes"><span>UV400</span></div><button class="add">ADD +</button></div></article>
+<article class="card" data-c="gear"><div class="pic"><span class="badge">NEW</span><img src="assets/socks.webp" alt="Green running socks"></div><div class="row"><h3>Run Club Socks</h3><span class="price">[PRICE]</span></div><div class="row"><div class="sizes"><span>S</span><span>M</span><span>L</span></div><button class="add">ADD +</button></div></article>
+<article class="card" data-c="shades"><div class="pic"><img src="assets/g_orange.webp" alt="Chrome sunglasses with orange lenses"></div><div class="row"><h3>Sunset Shield</h3><span class="price">[PRICE]</span></div><div class="row"><div class="sizes"><span>UV400</span></div><button class="add">ADD +</button></div></article>
+<article class="card" data-c="wear"><div class="pic"><img src="assets/bandana.webp" alt="Paisley bandana"></div><div class="row"><h3>Paisley Run Band</h3><span class="price">[PRICE]</span></div><div class="row"><div class="sizes"><span>ONE SIZE</span></div><button class="add">ADD +</button></div></article>
+<article class="card" data-c="gear"><div class="pic"><img src="assets/bag.webp" alt="Green running waist bag"></div><div class="row"><h3>Night Run Belt</h3><span class="price">[PRICE]</span></div><div class="row"><div class="sizes"><span>ADJ.</span></div><button class="add">ADD +</button></div></article>
+<article class="card" data-c="shades"><div class="pic"><img src="assets/g_green.webp" alt="Sunglasses with green mirrored lenses"></div><div class="row"><h3>Green Lens Racer</h3><span class="price">[PRICE]</span></div><div class="row"><div class="sizes"><span>UV400</span></div><button class="add">ADD +</button></div></article>
+</div>
+</article>
+
+<nav><a href="#about" data-room="about"><span>01</span> About Both</a>
+<a href="#after" data-room="after"><span>04</span> The After</a>
+<a href="#idea" data-room="idea"><span>05</span> Join us</a>
+</nav>
+<section class="room after" id="r-after" data-room="after" data-name="THE AFTER" data-theme="light">
+<div class="c smk" style="left:-4vw;top:-8vh;width:52vw;z-index:0;" data-par="0.05"><img src="assets/smoke0.webp" alt=""></div>
+<div class="c" style="left:8vw;top:8vh;width:26vw;transform:rotate(-5deg);z-index:1;" data-par="0.14"><img src="assets/scrap_sky.webp" alt=""></div>
+<div class="c h" style="left:30vw;top:22vh;height:70vh;z-index:4;" data-par="-0.05"><img src="assets/wiz_stretch.webp" alt=""></div>
+<div class="c" style="left:44vw;top:4vh;width:26vw;z-index:2;" data-par="0.16"><img src="assets/chrome_head.webp" alt=""></div>
+<div class="c smk" style="left:50vw;top:28vh;width:48vw;z-index:1;" data-par="0.08"><img src="assets/smoke1.webp" alt=""></div>
+<div class="c h" style="left:76vw;top:32vh;height:66vh;z-index:4;" data-par="-0.06"><img src="assets/wiz_kneel.webp" alt=""></div>
+<div class="c h" style="left:96vw;top:6vh;height:48vh;transform:rotate(7deg);z-index:1;" data-par="0.12"><img src="assets/poster_valon.webp" alt=""></div>
+<div class="c h" style="left:108vw;top:28vh;height:64vh;z-index:2;" data-par="0.07"><img src="assets/chrome_tribal.webp" alt=""></div>
+<div class="c smk" style="left:112vw;top:40vh;width:40vw;z-index:3;" data-par="0.1"><img src="assets/smoke2.webp" alt=""></div>
+<div class="c" style="left:132vw;top:52vh;width:20vw;transform:rotate(12deg);z-index:4;" data-par="0.15"><img src="assets/hands.webp" alt=""></div>
+<button class="title" style="left:6vw;top:56vh" data-open="after" data-n="04">The After</button>
+</section>
+
+<section class="room idea" id="r-idea" data-room="idea" data-name="JOIN US" data-theme="light">
+<div class="c" style="left:3vw;top:8vh;width:30vw;transform:rotate(-4deg);" data-par="0.16"><img src="assets/scrap_sky.webp" alt=""></div>
+<div class="c" style="left:8vw;top:10vh;width:20vw;z-index:2;" data-par="0.22"><img src="assets/chrome_head.webp" alt=""></div>
+<div class="c" style="left:22vw;top:60vh;width:22vw;transform:rotate(8deg);" data-par="0.1"><img src="assets/paper_spray.webp" alt=""></div>
+<div class="c h" style="left:18vw;top:4vh;height:88vh;z-index:1;" data-par="0.07"><img src="assets/chrome_tribal.webp" alt=""></div>
+<div class="c" style="left:40vw;top:4vh;width:24vw;transform:rotate(10deg);z-index:2;" data-par="-0.03"><img src="assets/bandana_both.webp" alt=""></div>
+<div class="c" style="left:35vw;top:27vh;width:38vw;transform:rotate(-6deg);z-index:5;" data-par="0.05"><img src="assets/logo_v3.webp" alt=""></div>
+<div class="c" style="left:44vw;top:52vh;width:24vw;z-index:4;" data-par="-0.04"><img src="assets/hands.webp" alt=""></div>
+<div class="c h" style="left:62vw;top:6vh;height:26vh;z-index:6;" data-par="0.1"><img src="assets/wiz_lunge.webp" alt=""></div>
+<div class="c h" style="left:98vw;top:2vh;height:74vh;z-index:1;" data-par="0.12"><img src="assets/chrome_shards.webp" alt=""></div>
+<div class="c h" style="left:110vw;top:46vh;height:48vh;transform:rotate(-6deg);z-index:2;" data-par="0.06"><img src="assets/scrap_graphic.webp" alt=""></div>
+<div class="c sun" style="left:126vw;top:7vh;width:24vh;z-index:1" data-par="0.18"><i></i></div>
+<div class="c h" style="left:118vw;top:34vh;height:42vh;z-index:4;" data-par="-0.05"><img src="assets/wiz_stretch.webp" alt=""></div>
+<div class="c h" style="left:128vw;top:40vh;height:60vh;z-index:3;" data-par="-0.08"><img src="assets/wiz_kneel.webp" alt=""></div>
+<button class="title" style="left:76vw;top:56vh" data-open="idea" data-n="05">Join us</button>
+</section>
+
+</template>
+<header class="bar" data-theme="dark">
+<nav aria-label="Categories">
+<a href="#merch" data-room="merch">Shop</a>
+<!-- parked: <a href="#runs" data-room="runs"><span>02</span> Sound</a> -->
+</nav>
+<button class="cart" id="cartBtn" aria-live="polite">CART <b id="cartN">0</b> // ITEMS</button>
+</header>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="askT">
+<canvas id="smoke" aria-hidden="true"></canvas>
+</div>
+<audio id="theme" src="audio/theme.mp3" loop preload="auto"></audio>
+<div class="bside" id="bside" dir="rtl" lang="he" aria-hidden="true" aria-label="Side B">
+<div class="bs-scroll" id="bsScroll" tabindex="-1">
+<section class="bs-intro">
+<p class="bs-tag">SIDE B</p>
+<h2 class="bs-h">הצד השני</h2>
+<p class="bs-sub">צד A הוא האתר, צד B הוא למה</p>
+<p class="bs-hint">SCROLL ↓</p>
+</section>
+<section class="bs-breath" id="bsBreath"><div class="bs-stick">
+<div class="bsmoke" id="bSmoke" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bfill" id="bFill" aria-hidden="true"></div>
+<div class="bps"><p class="bp b0" data-i="0">קחו נשימה</p><p class="bp b0" data-i="1">תוציאו שאיפה</p><p class="bp bq" data-i="2">אם הייתם צריכים לבחור<br><span>שאיפה או נשיפה?</span></p><p class="bp" data-i="2">מלמדים אותנו לבחור<br><span>בוקר או לילה, ספורט או מנוחה</span></p><p class="bp" data-i="3">מי שרק שואף נחנק<br><span>מי שרק נושף נגמר</span></p><p class="bp" data-i="4">הריצה היא השאיפה<br><span>האפטר הוא הנשיפה</span></p><p class="bp bend" data-i="5">לא צריך לבחור</p></div>
+</div></section>
+<section class="bs-man" id="bsMan"><div class="bs-stick">
+<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(236,237,234,.25)" stroke-width=".25"/><circle id="ringP" cx="50" cy="50" r="42" fill="none" stroke="#C8F023" stroke-width=".45" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" transform="rotate(-90 50 50)"/></svg>
+<button class="mn" data-m="0" style="left:50.00%;top:8.00%"><span>איך</span></button><button class="mn" data-m="1" style="left:89.94%;top:37.02%"><span>מה</span></button><button class="mn" data-m="2" style="left:74.69%;top:83.98%"><span>מתי</span></button><button class="mn" data-m="3" style="left:25.31%;top:83.98%"><span>איפה</span></button><button class="mn" data-m="4" style="left:10.06%;top:37.02%"><span>מי</span></button>
+<div class="why"><p class="wq">WHY</p><p class="wb">לא צריך לבחור</p><p class="ws">אדם שלם מחזיק את שני הצדדים שלו</p></div>
+<div class="mas"><div class="ma" data-m="0"><p class="mq">HOW</p><p>מותג ריצה<br>של וויז קליפה</p></div><div class="ma" data-m="1"><p class="mq">WHAT</p><p>חוויה שמחברת<br>בין שני העולמות</p></div><div class="ma" data-m="2"><p class="mq">WHEN</p><p>כשאני לא רוצה לוותר<br>על שום חלק מהעולם שלי</p></div><div class="ma" data-m="3"><p class="mq">WHERE</p><p>בכל שלב<br>בחיים</p></div><div class="ma" data-m="4"><p class="mq">WHO</p><p>מי שעולם הספורט<br>לא נבנה בשבילו</p></div></div>
+</div>
+</div></section>
+
+
+
+<section class="bs-sys" id="bsSys"><div class="bs-stick">
+<p class="bs-tag2">THE SYSTEM</p>
+<p class="sy-sub" aria-live="polite"><span class="on">LOGO</span><span>TYPE</span><span>COLOR</span></p>
+<div class="sy-p sy-p0"><img class="sy-logo2" src="assets/logo_v3.webp" alt="לוגו BOTH בכרום"></div>
+<div class="sy-p sy-p1"><div class="sy-tys"><div class="ty"><p class="t1" dir="ltr">WORK HARD, PLAY HARD.</p><p class="tn">Archivo Black · HEADLINES</p></div>
+<div class="ty"><p class="t2" dir="ltr">Running is less than half of it.</p><p class="tn">Archivo Light · TEXT</p></div>
+<div class="ty"><p class="t3" dir="ltr">150 BPM · 6:00 PACE</p><p class="tn">Space Mono · LABELS &amp; NUMBERS</p></div>
+<div class="ty"><p class="t4">לא צריך לבחור.</p><p class="tn">Heebo · HEBREW</p></div>
+</div></div>
+<div class="sy-p sy-p2"><div class="sws"><div class="sw3"><i style="background:#121311"></i><span dir="ltr">#121311</span></div><div class="sw3"><i style="background:#ECEDEA"></i><span dir="ltr">#ECEDEA</span></div><div class="sw3"><i style="background:#FFFFFF"></i><span dir="ltr">#FFFFFF</span></div><div class="sw3"><i style="background:#C8F023"></i><span dir="ltr">#C8F023</span></div><div class="sw3"><i style="background:linear-gradient(135deg,#fff,#9a9c96 30%,#f4f5f2 50%,#5d605a 70%,#e6e7e3)"></i><span dir="ltr">CHROME</span></div></div></div>
+</div></section>
+<section class="bs-raw">
+<p class="bs-tag2 inflow">RAW MATERIALS</p>
+<div class="wall" id="wall"><figure class="rw" style="left:-0.4%;top:-1.7%;width:15.5%;--r:4deg"><img src="assets/raw1.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:13.2%;top:1.6%;width:15.5%;--r:-5deg"><img src="assets/tattoo_bg.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:28.2%;top:-2.2%;width:15.5%;--r:3deg"><img src="assets/raw2.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:42.2%;top:-2.1%;width:15.5%;--r:2deg"><img src="assets/raw5.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:56.1%;top:-2.0%;width:15.5%;--r:2deg"><img src="assets/chrome_head.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:70.4%;top:0.3%;width:15.5%;--r:-3deg"><img src="assets/raw3.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:86.0%;top:0.4%;width:15.5%;--r:-5deg"><img src="assets/raw6.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:0.2%;top:30.5%;width:15.5%;--r:-3deg"><img src="assets/paper_spray.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:13.2%;top:32.8%;width:15.5%;--r:-2deg"><img src="assets/raw4.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:28.4%;top:31.2%;width:15.5%;--r:3deg"><img src="assets/scrap_race.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:42.4%;top:32.6%;width:15.5%;--r:-3deg"><img src="assets/raw7.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:56.2%;top:31.4%;width:15.5%;--r:-3deg"><img src="assets/raw9.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:71.1%;top:31.2%;width:15.5%;--r:-5deg"><img src="assets/scrap_hands.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:85.9%;top:31.6%;width:15.5%;--r:2deg"><img src="assets/raw8.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:14.7%;top:61.6%;width:15.5%;--r:-2deg"><img src="assets/paper_paint.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:28.5%;top:64.1%;width:15.5%;--r:-2deg"><img src="assets/raw11.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:42.4%;top:63.5%;width:15.5%;--r:4deg"><img src="assets/scrap_sky.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:57.8%;top:59.9%;width:15.5%;--r:-2deg"><img src="assets/raw10.webp" alt="" loading="lazy"></figure><figure class="rw" style="left:71.5%;top:63.9%;width:15.5%;--r:4deg"><img src="assets/scrap_track.webp" alt="" loading="lazy"></figure></div>
+</section>
+<section class="bs-keys" id="bsKeys"><div class="bs-stick">
+<p class="bs-tag2">KEYWORDS</p>
+<div class="kws" id="kWords"><span class="kwd kc">גם וגם</span><span class="kwd">after</span><span class="kwd">מעגל</span><span class="kwd">שאיפה</span><span class="kwd">נשיפה</span><span class="kwd">הנאה</span><span class="kwd">חזרתיות</span><span class="kwd">התמדה</span><span class="kwd">עשן</span><span class="kwd">ריחוף</span></div>
+</div></section>
+<section class="bs-papers" id="bsPapers"><div class="bs-stick">
+<p class="bs-tag2">STUDIES SHOW</p>
+<div class="pile"><div class="pp" data-p="0" style="--r:-3deg;--x:-30px;--y:8px"><p class="pn">01</p><h4>אוניברסיטת קולורדו בולדר, 2023</h4><p class="pt">42 רצים: ריצה אחרי קנאביס הייתה מהנה יותר ועם יותר runner’s high, אבל גם הרגישה מאומצת יותר.</p></div><div class="pp" data-p="1" style="--r:2.5deg;--x:24px;--y:-8px"><p class="pn">02</p><h4>אוניברסיטת קולורדו בולדר, 2019</h4><p class="pt">סקר של 605 משתמשים: 80% משלבים קנאביס ואימון, ורובם מדווחים על יותר הנאה והתאוששות.</p></div><div class="pp" data-p="2" style="--r:-1.5deg;--x:-12px;--y:16px"><p class="pn">03</p><h4>Journal of Cannabis Research, 2023</h4><p class="pt">מתאמנים קבועים שמשתמשים בקנאביס מרגישים שהוא עוזר להם להתאושש מאימונים.</p></div><div class="pp" data-p="3" style="--r:3.5deg;--x:34px;--y:4px"><p class="pn">04</p><h4>ספורטאי עילית בקנדה, 2025</h4><p class="pt">רוב המשתמשים ב־CBD דיווחו שהוא שיפר שינה, הרגעה והפחית כאבים מאימונים.</p></div><div class="pp last" data-p="4" style="--r:-0.8deg;--x:0px;--y:0px"><p class="pt">לא משפר ביצועים, אבל כן משפר את ההנאה והמוטיבציה באימון.</p></div></div>
+<p class="srcs">Sports Medicine 2023 · Frontiers in Public Health 2019 · Journal of Cannabis Research 2023 · Frontiers in Nutrition 2025. רוב הממצאים הם דיווח עצמי.</p>
+</div></section>
+<section class="bs-end">
+<p class="bs-big">גם וגם</p>
+<button class="flipback" id="flipBack">חזרה לצד A ↺</button>
+</section>
+</div>
+</div>
+<button class="sideb" id="sideBtn" aria-pressed="false" aria-label="Flip to side B"><span class="s-b">B SIDE</span><span class="s-a">A SIDE</span></button>
+<div class="fly" id="fly" role="dialog" aria-modal="true" aria-labelledby="flyN" hidden>
+<svg class="fly-lines" id="flyLines" aria-hidden="true"></svg>
+<img class="fly-img" id="flyImg" alt="">
+<div class="fl fl-name" data-l="name"><p class="fl-k">BOTH · WEAR</p><h3 id="flyN"></h3></div>
+<div class="fl fl-size" data-l="size"><p class="fl-k">SIZE</p><p class="fl-v" id="flyS"></p><div class="fl-sz" id="flySz" role="group" aria-label="Size"></div></div>
+<div class="fl fl-col" data-l="col"><p class="fl-k">COLOR</p><div class="fl-dots" id="flyC"></div><p class="fl-cn" id="flyCn"></p></div>
+<div class="fl fl-q" data-l="q"><p id="flyQ"></p></div>
+<button class="fl-x" id="flyX" aria-label="Close">×</button>
+</div>
+<div class="thanks-pop" id="plPop" role="status" aria-live="polite" hidden><div class="tp-card"><p class="tp-big">Added.</p><p class="tp-s" id="plPopT"></p></div></div>
+<div class="rs" id="rs" role="dialog" aria-modal="true" aria-label="Make your record" hidden>
+<img class="rs-rec" id="rsRec" src="assets/p_record_a.webp" alt="" draggable="false">
+<div class="rs-hint" id="rsHint" aria-hidden="true"><svg viewBox="0 0 100 100"></svg></div>
+<div class="rs-panel">
+ <section class="rs-step s1" data-s="1">
+  <div class="rs-top"><p class="rs-k">STEP 1 / 3 — SET YOUR TEMPO</p><div class="rs-num"><b id="rsBpm">150</b><span>BPM</span></div></div>
+  <div class="rs-bot"><div class="rs-num rs-pc"><b id="rsPace">6:00</b><span><i>PACE /KM</i><em id="rsZone">STEADY</em></span></div><button class="rs-next" data-go="2">Next</button></div>
+ </section>
+ <section class="rs-step" data-s="2" hidden>
+  <p class="rs-k"><button class="rs-bk" data-go="1" aria-label="Back to tempo">←</button>STEP 2 / 3 — PICK THE TRACKS · <span id="rsAt">150 BPM</span></p>
+  <ul class="rs-songs" id="rsSongs"></ul>
+  <div class="rs-act"><button class="rs-next" data-go="3" id="rsTo3">Next</button></div>
+ </section>
+ <section class="rs-step" data-s="3" hidden>
+  <p class="rs-k"><button class="rs-bk" data-go="2" aria-label="Back to tracks">←</button>STEP 3 / 3 — YOUR SIDE A</p>
+  <ol class="rs-list" id="rsList"></ol>
+  <div class="rs-act"><button class="rs-save" id="rsSave">Save to vinyl</button></div>
+  <p class="rs-or">OR</p>
+  <p class="rs-k rs-k2">TAKE IT WITH YOU</p>
+  <div class="rs-exp"><button data-app="Apple Music" aria-label="Apple Music" title="Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button><button data-app="Spotify" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7 9.5c3.5-1.2 7.5-.9 10.5.8M7.6 12.6c2.9-.9 6-.6 8.6.8M8.3 15.5c2.2-.6 4.5-.4 6.5.6"/></svg></button><button data-app="YouTube Music" aria-label="YouTube Music" title="YouTube Music"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><path d="M10.6 9.8v4.4l3.6-2.2z"/></svg></button><button data-app="SoundCloud" aria-label="SoundCloud" title="SoundCloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17.5V9.2a5 5 0 0 1 9.4 2.3 3 3 0 0 1-.4 6H10z"/><path d="M7.5 17.5v-7M5 17.5v-5M2.5 17.5v-3"/></svg></button></div>
+ </section>
+</div>
+<p class="rs-toast" id="rsToast" aria-live="polite"></p>
+<button class="rs-x" id="rsX" aria-label="Close">×</button>
+</div>
+<div class="co" id="co" role="dialog" aria-modal="true" aria-label="Check out" hidden>
+<div class="co-stage"><div class="co-items" id="coItems"></div></div>
+<div class="co-bar"><button class="co-buy" id="coBuy">Buy</button></div>
+<button class="co-x" id="coX" aria-label="Back to the shop">×</button>
+</div>
+<div class="tyx" id="thanksPop" role="status" aria-live="polite" hidden><i class="ty-bg"></i>
+<p class="ty-k"><span>ORDER #<b id="tyNo">0420</b></span><span>CONFIRMED</span></p>
+<p class="ty-big"><span class="ty-l1">You got</span><span class="ty-l2">B<span class="ty-o"></span>th.</span></p>
+<p class="ty-f"><span>RUN &amp; AFTER</span><span>NOW GO RUN →</span></p></div>
+<div class="bagdrop" id="bagDrop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><b id="bagN">0</b></div>
+<button class="spk" id="spk" hidden aria-pressed="false" aria-label="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><g class="on" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></g><g class="off" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M16 9l5 6M21 9l-5 6"/></g></svg></button>
+<div class="logo"><img src="assets/logo_v3.webp" alt="BOTH"></div>
+
+<div class="floor strip-floor">
+<main class="track" id="track">
+
+<section class="room intro" id="r-about" data-room="about" data-name="ABOUT BOTH" data-theme="dark" aria-label="About Both: BOTH by Wiz Khalifa">
+<button class="vh to-shop">Let’s wear both</button>
+<div class="glow"></div>
+<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+<div class="fall"><div class="bob" id="bob"><div class="faller" id="faller"><img src="assets/wiz_noshoes.webp" alt="Wiz Khalifa falling through space, in chrome running shoes"><img class="shoe" src="assets/shoe.webp" alt="" data-i="0"><img class="shoe" src="assets/shoe.webp" alt="" data-i="1"></div></div></div>
+</section>
+
+
+
+
+<section class="room merch" id="r-merch" data-room="merch" data-name="SHOP" data-theme="light">
+<div class="c h" style="left:9vw;top:-9vh;height:26vh;transform:rotate(-5deg);z-index:0;"><img src="assets/scrap_race.webp" alt=""></div>
+<div class="c" style="left:56vw;top:74vh;width:17vw;transform:rotate(4deg);z-index:0;"><img src="assets/scrap_strava.webp" alt=""></div>
+<div class="c" style="left:62vw;top:-10vh;width:13vw;transform:rotate(6deg);z-index:0;"><img src="assets/paper_paint.webp" alt=""></div>
+<div class="c h shopwiz" style="left:81vw;top:20vh;height:80vh;z-index:3;"><img src="assets/wiz_shoes.webp" alt=""></div>
+<div class="c prod h one" data-p="shoe" data-name="Both Space" data-one="1" role="button" tabindex="0" aria-label="Both Space"><img class="pa" src="assets/p_shoe_a.webp" alt=""></div>
+<div class="c prod one" data-p="sandal" data-name="Both Flip Star" data-one="1" role="button" tabindex="0" aria-label="Both Flip Star"><img class="pa" src="assets/p_sandal_a.webp" alt=""></div>
+<div class="c prod" data-p="slide" data-name="Flip Star" role="button" tabindex="0" aria-label="Flip Star"><img class="pa" src="assets/p_slide_a.webp" alt=""><img class="pb" src="assets/p_slide_b.webp" alt=""></div>
+<div class="c prod h" data-p="lighter" data-name="Starlight" role="button" tabindex="0" aria-label="Starlight"><img class="pa" src="assets/p_lighter_a.webp" alt=""><img class="pb" src="assets/p_lighter_b.webp" alt=""></div>
+<div class="c prod" data-p="bandana" data-name="420 Bandana" role="button" tabindex="0" aria-label="420 Bandana"><img class="pa" src="assets/p_bandana_a.webp" alt=""><img class="pb" src="assets/p_bandana_b.webp" alt=""></div>
+<div class="c prod h" data-p="socks" data-name="Glow Socks" role="button" tabindex="0" aria-label="Glow Socks"><img class="pa" src="assets/p_socks_a.webp" alt=""><img class="pb" src="assets/p_socks_b.webp" alt=""></div>
+<div class="c prod" data-p="green" data-name="Space Shades" role="button" tabindex="0" aria-label="Space Shades"><img class="pa" src="assets/p_green_a.webp" alt=""><img class="pb" src="assets/p_green_b.webp" alt=""></div>
+<div class="c prod" data-p="jacket" data-name="Flame Track Jacket" role="button" tabindex="0" aria-label="Flame Track Jacket"><img class="pa" src="assets/p_jacket_a.webp" alt=""><img class="pb" src="assets/p_jacket_b.webp" alt=""></div>
+<div class="c prod" data-p="knit" data-name="After Knit" role="button" tabindex="0" aria-label="After Knit"><img class="pa" src="assets/p_knit_a.webp" alt=""><img class="pb" src="assets/p_knit_b.webp" alt=""></div>
+<div class="c prod one spin" data-p="bottle" data-name="Both Flask" data-one="1" role="button" tabindex="0" aria-label="Both Flask"><img class="pa" src="assets/p_bottle_a.webp" alt=""></div>
+<div class="c prod one rec" data-p="record" data-name="Circles — Vinyl" data-one="1" role="button" tabindex="0" aria-label="Circles — Vinyl"><img class="pa" src="assets/p_record_a.webp" alt=""></div>
+<button class="title" style="left:8vw;top:72vh" data-open="merch" data-n="01"><span class="tt">Wear<br>b<span class="o">o</span>th.<span class="tg" aria-hidden="true">Wear<br>both.</span></span></button>
+<button class="basket" id="basket" aria-label="Your basket"><img class="bk-back" src="assets/basket.webp" alt=""><span class="bk-items" id="bkItems"></span><img class="bk-front" src="assets/basket.webp" alt=""><b class="bk-n" id="bkN">0</b></button>
+</section>
+
+
+
+
+
+
+</main>
+</div>
+
+<div class="floor detail-floor" id="detail" aria-hidden="true">
+<div class="dhead">
+<button class="up" id="up"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>BACK</button>
+</div>
+
+<article class="page" data-page="about">
+<h2 class="h2logo" id="h2logo">About <span class="hl"><img id="hLogo" src="assets/logo_v3.webp" alt="Both" draggable="false"></span></h2>
+<div class="vwrap" id="vwrap"><div class="vstick">
+<div class="venn" id="venn" data-v="venn">
+<svg viewBox="0 0 1000 520" role="img" aria-label="Two circles, fitness and cannabis, moving together until they overlap. The overlap is BOTH.">
+<defs><filter id="vGlowF" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter><filter id="vGlowS" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter><clipPath id="vClip"><circle id="vClipC" data-v="vClipC" cx="220" cy="260" r="230"/></clipPath></defs>
+<g class="vglow" data-v="vGlow" opacity="0" aria-hidden="true">
+<path d="M500 66.93 A230 230 0 1 0 500 453.07 A230 230 0 1 0 500 66.93 Z" pathLength="1000" fill="none" stroke="#C8F023" stroke-opacity=".35" stroke-width="40" filter="url(#vGlowF)"/>
+<path data-v="vC1" d="M500 66.93 A230 230 0 1 0 500 453.07 A230 230 0 1 0 500 66.93 Z" pathLength="1000" fill="none" stroke="#C8F023" stroke-width="46" stroke-linecap="round" stroke-dasharray="170 330" filter="url(#vGlowF)"/>
+<path data-v="vC2" d="M500 66.93 A230 230 0 1 0 500 453.07 A230 230 0 1 0 500 66.93 Z" pathLength="1000" fill="none" stroke="#e4ff5c" stroke-width="10" stroke-linecap="round" stroke-dasharray="120 380" filter="url(#vGlowS)"/>
+</g>
+<circle id="vL" data-v="vL" cx="220" cy="260" r="230" fill="none" stroke="#121311" stroke-width="3"/>
+<circle id="vR" data-v="vR" cx="780" cy="260" r="230" fill="none" stroke="#121311" stroke-width="3"/>
+<circle id="vX" data-v="vX" cx="780" cy="260" r="230" fill="#C8F023" clip-path="url(#vClip)"/>
+<text id="vTL" data-v="vTL" x="140" y="268" text-anchor="middle" class="vt">FITNESS</text>
+<text id="vTR" data-v="vTR" x="860" y="268" text-anchor="middle" class="vt">CANNABIS</text>
+<image id="vLogo" data-v="vLogo" href="assets/logo_v3.webp" x="440" y="205" width="120" height="110" opacity="0"/>
+</svg>
+</div>
+<p class="vline" id="vline" data-v="vline">A sport brand for having it both ways. Fitness and cannabis don’t keep us in one circle: where the two meet, <span class="nw">that’s <img class="vlogo" src="assets/logo_v3.webp" alt="BOTH" draggable="false"></span></p>
+</div></div>
+
+<div class="man">
+<div>
+<p class="label">The man behind it</p>
+<h3 class="h2b">Rapper by night.<br><em>Runner</em> by morning.</h3>
+</div>
+<figure class="solo">
+<img id="soloImg" src="assets/wiz_shoes.webp" alt="Wiz Khalifa">
+<button class="swap" id="soloSwap" aria-expanded="false">החלפת תמונה</button>
+<div class="swaptray" id="soloTray" hidden></div>
+</figure>
+</div>
+
+<p class="label tl-head">The road here</p>
+<ol class="tl" id="tl">
+<li><span class="yr">2008</span><div><h3>His own label</h3><p>He founds Taylor Gang in Pittsburgh, named after his high school. The crew becomes a record label.</p></div></li>
+<li><span class="yr">2015</span><div><h3>Khalifa Kush</h3><p>He turns his love of cannabis into a business: his own cannabis brand, built around the strain made for him.</p></div></li>
+<li><span class="yr">2026</span><div><h3>He starts running</h3><p>On a trail, instead of walking, he runs, and keeps going. Months later he runs his first official 5K in Los Angeles.</p></div></li>
+<li class="now"><span class="yr">Today</span><div><h3>BOTH</h3><p>A sport line for people who live late and still show up in the morning. You don’t have to choose.</p></div></li>
+</ol>
+<div class="qwrap"><div class="qstick"><p class="qline">Work hard, play hard.</p></div></div>
+</article>
+
+<article class="page" data-page="idea">
+<h2>Join<br><em>us.</em></h2>
+<p class="lede">Find your Both in three quick questions. Then take your first small step, with a crew.</p>
+<div class="quiz" id="quiz">
+<div class="qbar" aria-hidden="true"><i id="qbar"></i></div>
+<div class="qstep on" data-q="0"><p class="qn">01 / 03</p><h3>When do you come alive?</h3><div class="qopts"><button data-v="day">Early morning</button><button data-v="night">Late night</button><button data-v="both">Both. Depends on the day.</button></div></div>
+<div class="qstep" data-q="1"><p class="qn">02 / 03</p><h3>Where’s your pace right now?</h3><div class="qopts"><button data-v="0">On the couch</button><button data-v="1">Moving sometimes</button><button data-v="2">Already training</button></div></div>
+<div class="qstep" data-q="2"><p class="qn">03 / 03</p><h3>How do you like to come down?</h3><div class="qopts"><button data-v="crew">Music and friends</button><button data-v="solo">Alone and quiet</button><button data-v="session">A good session</button></div></div>
+<div class="qstep result" data-q="3" aria-live="polite">
+<p class="qn">YOUR FIRST STEP</p>
+<h3 id="rTitle"></h3>
+<p id="rText" class="rtext"></p>
+<div class="rpicks"><a href="#runs" class="rpick" data-go="runs"><span>PLAYLIST</span><b id="rSound"></b></a><a href="#merch" class="rpick" data-go="merch"><span>GEAR</span><b id="rGear"></b></a></div>
+<button class="qagain" id="qAgain">Take it again</button>
+</div>
+</div>
+
+<section class="crew" id="crew" aria-labelledby="crewH">
+<p class="label">The next step</p>
+<h3 id="crewH" class="h2b">Run it<br>with a <em>crew.</em></h3>
+<p class="lede">Every BOTH crew runs twice a week: once with the sun, once after dark. Find the one closest to home.</p>
+<div class="near">
+<label for="city">Where are you?</label>
+<select id="city"><option value="">Choose a city</option></select>
+</div>
+<div class="groups" id="groups"></div>
+<form class="joinrun" id="joinrun" hidden>
+<p class="jtitle" id="jTitle"></p>
+<div class="jrow"><label class="vh" for="jn">Name</label><input id="jn" placeholder="Your name" required><label class="vh" for="je">Email</label><input id="je" type="email" placeholder="your@email.com" required><button type="submit">SAVE MY SPOT</button></div>
+<p class="thanks" id="jThanks" aria-live="polite"></p>
+</form>
+</section>
+</article>
+
+<article class="page" data-page="merch">
+<h2 class="carth">Your<br>cart.</h2>
+<section class="cartpage">
+<p class="label" id="cartMeta"></p>
+<ol class="cartlist" id="cartList"></ol>
+<p class="cartempty" id="cartEmpty">Nothing here yet. Go back to the shop, hold a product and drag it into the bag.</p>
+<button class="checkout" id="checkout">Check out</button>
+<div class="cartend" id="cartEnd" aria-hidden="true"><img src="assets/sk_lunge.webp" alt=""><p>THAT’S ALL. NOW GO RUN.</p></div>
+</section>
+</article>
+
+<article class="page" data-page="runs">
+<h2>Make your own<br><em>playlist.</em></h2>
+<div class="lede tempo v-d" id="tempo">
+<p class="bigread top" id="bigB"></p>
+<p class="tlb top">BPM</p>
+<div class="rwrap">
+<div class="ruler" id="ruler" tabindex="0" role="slider" aria-label="Tempo" aria-valuemin="80" aria-valuemax="190" aria-valuenow="150"><div class="rtrack" id="rtrack"></div></div>
+<span class="needle" aria-hidden="true"></span>
+</div>
+<p class="tlb bottom">PACE / KM</p>
+<p class="bigread bottom" id="bigP"></p>
+<div class="zonep" id="zoneP"><span>WALK</span><span>EASY</span><span>STEADY</span><span>TEMPO</span><span>RACE</span></div>
+<div class="srow"><button class="search" id="rSearch">Search</button></div>
+<p class="tread" id="tread"></p>
+</div>
+<section class="picks" id="picks" hidden>
+<p class="label" id="pickLabel"></p>
+<div class="songs" id="songs"></div>
+<div class="mkwrap"><button class="mk" id="mkList" disabled>Create my playlist</button></div>
+</section>
+<section class="mylist" id="mylist" hidden>
+<h3 class="h2b">Your<br><em>playlist.</em></h3>
+<p class="label" id="mineMeta"></p>
+<ol class="mine" id="mine"></ol>
+<p class="label mylist-l" style="margin-top:48px">Open it in</p>
+<div class="plats" id="plats"><button data-p="Spotify" aria-label="Send to Spotify"><span class="ic"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="currentColor"/><path d="M10 15c7-2.5 14-2 20 1.5M11.5 20.5c5.5-2 11.5-1.5 16.5 1.2M13 25.5c4.5-1.4 9-1 12.8 1" stroke="var(--icbg)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span><span class="pn">Spotify</span></button><button data-p="Apple Music" aria-label="Send to Apple Music"><span class="ic"><svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="9" fill="currentColor"/><path d="M17 26.5V13.5l11-2.5v13" stroke="var(--icbg)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><circle cx="14.5" cy="26.5" r="3" fill="var(--icbg)"/><circle cx="25.5" cy="24" r="3" fill="var(--icbg)"/></svg></span><span class="pn">Apple Music</span></button><button data-p="YouTube Music" aria-label="Send to YouTube Music"><span class="ic"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="currentColor"/><circle cx="20" cy="20" r="9.5" stroke="var(--icbg)" stroke-width="2" fill="none"/><path d="M17.5 15.8v8.4l7-4.2z" fill="var(--icbg)"/></svg></span><span class="pn">YouTube Music</span></button><button data-p="SoundCloud" aria-label="Send to SoundCloud"><span class="ic"><svg viewBox="0 0 40 40"><path d="M15 28h16a6 6 0 0 0 .8-11.95A9 9 0 0 0 15 15z" fill="currentColor"/><path d="M5 22v6M8 19v9M11 17v11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="pn">SoundCloud</span></button><button data-p="Deezer" aria-label="Send to Deezer"><span class="ic"><svg viewBox="0 0 40 40"><g fill="currentColor"><rect x="4" y="27" width="6" height="4" rx="1"/><rect x="12" y="27" width="6" height="4" rx="1"/><rect x="12" y="21" width="6" height="4" rx="1"/><rect x="20" y="27" width="6" height="4" rx="1"/><rect x="20" y="21" width="6" height="4" rx="1"/><rect x="20" y="15" width="6" height="4" rx="1"/><rect x="28" y="27" width="6" height="4" rx="1"/><rect x="28" y="21" width="6" height="4" rx="1"/><rect x="28" y="15" width="6" height="4" rx="1"/><rect x="28" y="9" width="6" height="4" rx="1"/></g></svg></span><span class="pn">Deezer</span></button><button data-p="Tidal" aria-label="Send to Tidal"><span class="ic"><svg viewBox="0 0 40 40"><g fill="currentColor"><path d="M8 14l5-5 5 5-5 5z"/><path d="M15 14l5-5 5 5-5 5z"/><path d="M22 14l5-5 5 5-5 5z"/><path d="M15 21l5-5 5 5-5 5z"/></g></svg></span><span class="pn">Tidal</span></button></div>
+</section>
+<div class="sloop" id="sloop" aria-hidden="true" hidden><div class="hstick sl"><h2>Make your own<br><em>playlist.</em></h2></div></div>
+</article>
+
+<article class="page" data-page="after">
+<h2>The<br><em>After.</em></h2>
+<p class="lede">Running is less than half of it. The rest is everything around the run.</p>
+<div class="awrap"><div class="astick">
+<div class="afig"><svg viewBox="140 140 720 720" class="aring" role="img" aria-label="A ring that completes in five parts: sleep, nutrition, strength, recovery and supplements.">
+<defs>
+<linearGradient id="aChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#9a9c96"/><stop offset=".42" stop-color="#f4f5f2"/><stop offset=".6" stop-color="#5d605a"/><stop offset=".78" stop-color="#e6e7e3"/><stop offset="1" stop-color="#8e918a"/></linearGradient>
+<filter id="aBlur" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><feGaussianBlur stdDeviation="18"/></filter>
+<clipPath id="aClip"><circle cx="500" cy="500" r="150"/></clipPath>
+</defs>
+<circle cx="500" cy="500" r="200" fill="none" stroke="#d6d8d2" stroke-width="2" stroke-dasharray="3 9"/>
+<g class="aglow"><path data-g="0" d="M510.5 300.3 A200 200 0 0 1 686.7 428.3" pathLength="1" fill="none" stroke="#C8F023" stroke-width="56" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1" filter="url(#aBlur)" opacity="0"/><path data-g="1" d="M693.2 448.2 A200 200 0 0 1 625.9 655.4" pathLength="1" fill="none" stroke="#C8F023" stroke-width="56" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1" filter="url(#aBlur)" opacity="0"/><path data-g="2" d="M608.9 667.7 A200 200 0 0 1 391.1 667.7" pathLength="1" fill="none" stroke="#C8F023" stroke-width="56" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1" filter="url(#aBlur)" opacity="0"/><path data-g="3" d="M374.1 655.4 A200 200 0 0 1 306.8 448.2" pathLength="1" fill="none" stroke="#C8F023" stroke-width="56" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1" filter="url(#aBlur)" opacity="0"/><path data-g="4" d="M313.3 428.3 A200 200 0 0 1 489.5 300.3" pathLength="1" fill="none" stroke="#C8F023" stroke-width="56" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1" filter="url(#aBlur)" opacity="0"/></g>
+<g data-v="aOrbit" opacity="0"><path data-v="aC1" d="M500 300 A200 200 0 1 1 499.9 300 Z" pathLength="1000" fill="none" stroke="#C8F023" stroke-width="70" stroke-linecap="round" stroke-dasharray="160 340" filter="url(#aBlur)"/></g>
+<path data-s="0" d="M510.5 300.3 A200 200 0 0 1 686.7 428.3" pathLength="1" fill="none" stroke="url(#aChrome)" stroke-width="30" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/><path data-s="1" d="M693.2 448.2 A200 200 0 0 1 625.9 655.4" pathLength="1" fill="none" stroke="url(#aChrome)" stroke-width="30" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/><path data-s="2" d="M608.9 667.7 A200 200 0 0 1 391.1 667.7" pathLength="1" fill="none" stroke="url(#aChrome)" stroke-width="30" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/><path data-s="3" d="M374.1 655.4 A200 200 0 0 1 306.8 448.2" pathLength="1" fill="none" stroke="url(#aChrome)" stroke-width="30" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/><path data-s="4" d="M313.3 428.3 A200 200 0 0 1 489.5 300.3" pathLength="1" fill="none" stroke="url(#aChrome)" stroke-width="30" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+<circle cx="500" cy="500" r="150" fill="#ECEDEA"/>
+<image data-v="aImg" href="assets/wiz_stretch.webp" x="350" y="350" width="300" height="300" preserveAspectRatio="xMidYMid slice" clip-path="url(#aClip)" style="filter:grayscale(1);opacity:.35"/>
+<text data-l="0" x="663.4" y="281.1" text-anchor="middle" class="alab">SLEEP</text><text data-l="1" x="764.4" y="591.9" text-anchor="middle" class="alab">NUTRITION</text><text data-l="2" x="500.0" y="784.0" text-anchor="middle" class="alab">STRENGTH</text><text data-l="3" x="235.6" y="591.9" text-anchor="middle" class="alab">RECOVERY</text><text data-l="4" x="336.6" y="281.1" text-anchor="middle" class="alab">SUPPLEMENTS</text>
+</svg><p class="apct" data-v="aPct">0%</p></div>
+<div class="atext">
+<div class="asteps">
+<div class="astep a0" data-a="-1"><p class="anum">Your circle</p><h3>Close the circle.</h3><p>Fitness is a circle. The run is one part. Scroll to add the rest.</p></div>
+<div class="astep" data-a="0"><p class="anum">01 / 05</p><h3>Sleep</h3><p>The real recovery happens at night. Seven to nine hours, screen off, lights low.</p><a href="#runs" class="rpick" data-go="runs" data-bpm="85"><span>PLAYLIST</span><b>Build a slow one · 85 BPM</b></a></div><div class="astep" data-a="1"><p class="anum">02 / 05</p><h3>Nutrition</h3><p>Fuel before, refuel after. Real food, enough protein, and water before you feel thirsty.</p></div><div class="astep" data-a="2"><p class="anum">03 / 05</p><h3>Strength</h3><p>Two short sessions a week. Strong legs and core keep the runs coming without the injuries.</p></div><div class="astep" data-a="3"><p class="anum">04 / 05</p><h3>Recovery</h3><p>Five minutes after every run: calves, hamstrings, hips, back. Then breathe, 4 in, 6 out.</p></div><div class="astep" data-a="4"><p class="anum">05 / 05</p><h3>Supplements</h3><p>The basics that can help: protein, electrolytes, creatine. Check with a pro first.</p></div>
+<div class="astep" data-a="5"><p class="anum">05 / 05</p><h3><em>Complete.</em></h3><p>Sleep, food, strength, recovery, the basics. That’s the whole circle. That’s the after.</p></div>
+</div>
+<ol class="achecks"><li data-c="0">Sleep</li><li data-c="1">Nutrition</li><li data-c="2">Strength</li><li data-c="3">Recovery</li><li data-c="4">Supplements</li></ol>
+</div>
+</div></div>
+<p class="label studies-head">What the research says</p>
+<div class="studies">
+<div class="study"><span class="n">01</span><h3>University of Colorado Boulder, 2023</h3><p>42 runners: running after cannabis felt more enjoyable, with more “runner’s high”, but also felt harder.</p></div>
+<div class="study"><span class="n">02</span><h3>University of Colorado Boulder, 2019</h3><p>A survey of 605 users: 80% combine cannabis and exercise, most report more enjoyment and better recovery.</p></div>
+<div class="study"><span class="n">03</span><h3>Journal of Cannabis Research, 2023</h3><p>Regular exercisers who use cannabis say it helps them recover from training.</p></div>
+<div class="study"><span class="n">04</span><h3>Elite athletes in Canada, 2025</h3><p>Most CBD users reported better sleep, more calm and less pain from training.</p></div>
+</div>
+<p class="verdict">It doesn’t make you faster. It can make it more enjoyable.</p>
+</article>
+
+
+
+<div class="nextwrap" hidden><div class="next"><span class="label">Keep scrolling for</span><button id="nextBtn">Night + Day <svg viewBox="0 0 24 24" width="0.8em" height="0.8em" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><span class="pullbar" aria-hidden="true"><i id="pullFill"></i></span></div></div>
+</div>
+
+<div class="chase" id="chase" aria-hidden="true"><span id="chaseT">LET’S WEAR BOTH</span><svg viewBox="0 0 24 24" aria-hidden="true"><path id="chaseP" d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></div>
+<button class="tapbtn" id="tap" hidden><span id="tapT">OPEN</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+<button class="edtoggle" id="edOpen">עריכת קולאז׳</button>
+<aside class="ed" id="ed" aria-label="עורך הקולאז׳" dir="rtl" lang="he">
+<h4 class="ed-grip" title="גררי כדי להזיז את הלוח">⠿ בונים קולאז׳</h4>
+<div class="opsz"><label>גודל וויז <span id="vWiz"></span></label><input type="range" id="eWiz" min="40" max="220" step="5">
+<label>גודל הלוגו <span id="vLg"></span></label><input type="range" id="eLg" min="40" max="250" step="5"></div>
+<p class="hint">גם הנעליים של וויז בפתיחה ניתנות לגרירה, הקטנה וסיבוב. גוררים תמונה כדי להזיז אותה. לחיצה על תמונה בוחרת אותה, ואז אפשר לשנות גודל, זווית ושכבה. חיצים מזיזים בעדינות, Delete מוחק. הגלילה לצדדים עובדת כרגיל, והשינויים נשמרים בדפדפן הזה.</p>
+<div class="selbox" id="selbox" hidden>
+<label>גודל <span id="vSize"></span></label><input type="range" id="eSize" min="3" max="160" step="0.5">
+<label>זווית <span id="vRot"></span></label><input type="range" id="eRot" min="-180" max="180" step="1">
+<label>עומק בזמן גלילה <span id="vPar"></span></label><input type="range" id="ePar" min="-0.3" max="0.3" step="0.01">
+<div class="row2">
+<button id="eFwd">קדימה ↑</button><button id="eBack">אחורה ↓</button><button id="eFlip">היפוך ⇋</button><button id="eDup">שכפול</button><button id="eDel">מחיקה</button>
+</div>
+</div>
+<div class="row2"><button class="volt" id="eAdd">+ הוספת תמונה</button></div>
+<div class="tray" id="tray"></div>
+<div class="row2"><button id="eCopy">העתקת הסידור</button><button id="eReset">איפוס</button><button class="solid" id="eDone">סיום</button></div>
+<p class="note" id="eNote" aria-live="polite"></p>
+</aside>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+<script src="js/01-core.js"></script>
+<script src="js/02-opening.js"></script>
+<script src="js/03-collage-editor.js"></script>
+<script src="js/04-record-studio.js"></script>
+<script src="js/05-pages.js"></script>
+<script src="js/06-shop.js"></script>
+<script src="js/07-side-b.js"></script>
+<script src="js/08-sound.js"></script>
+<script src="js/09-beats.js"></script>
+</body>
+</html>
