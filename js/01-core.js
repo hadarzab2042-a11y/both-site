@@ -114,6 +114,7 @@ function xfadeTo(x){
     snapTo(x); onScroll();
     if (!toShop){ const gc = document.querySelector('.gcur'); if (gc) gc.classList.remove('on', 'lab', 'cko'); }
     // the products always drift in from space once the smoke clears
+    if (toShop) dispatchEvent(new Event('shop-arrive'));
     if (toShop){ m.classList.remove('in', 'arriving'); void m.offsetWidth; setTimeout(() => { m.classList.add('arriving', 'in'); clearTimeout(m._arrT); m._arrT = setTimeout(() => m.classList.remove('arriving'), 3200); }, 160); }
   });
   setTimeout(() => { xfBusy = false; }, 1500);

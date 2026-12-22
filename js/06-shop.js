@@ -334,6 +334,30 @@
       return g.getImageData(0, 0, 1, 1).data[3] > 20;
     } catch (err) { return true; }
   }
+  // first visit to the shop: after 5s one big green line explains how to buy, then it goes away
+  {
+    const hint = document.createElement('p'); hint.className = 'shophint'; hint.setAttribute('aria-live', 'polite');
+    hint.innerHTML = 'Long hold &amp; drag to buy'; document.body.appendChild(hint);
+    const veil = document.createElement('div'); veil.className = 'shopveil'; document.body.appendChild(veil);
+    // a little green press on every piece, one after the other, rippling out like a stone in water
+    const rip = document.createElement('div'); rip.className = 'shopripples'; document.body.appendChild(rip);
+    let ripT = [];
+    const ripple = () => {
+      ripT.forEach(clearTimeout); ripT = []; rip.innerHTML = '';
+      [...track.querySelectorAll('.room.merch .c.prod')].forEach((el, k) => ripT.push(setTimeout(() => {
+        const r = (el.querySelector('.pa') || el).getBoundingClientRect(); if (r.right < 0 || r.left > innerWidth) return;
+        const d = document.createElement('i'); d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = (r.top + r.height / 2) + 'px';
+        rip.appendChild(d); setTimeout(() => d.remove(), 1800);
+      }, 150 + k * 230)));
+    };
+    let shown = false, t = 0;
+    window.hideShopHint = () => { clearTimeout(t); hint.classList.remove('on'); veil.classList.remove('on'); ripT.forEach(clearTimeout); rip.innerHTML = ''; };
+    addEventListener('shop-arrive', () => {
+      if (shown) return; shown = true;
+      t = setTimeout(() => { if (track.scrollLeft > innerWidth / 2 && !document.body.classList.contains('co-on')) { hint.classList.add('on'); veil.classList.add('on'); ripple(); t = setTimeout(window.hideShopHint, 3600); } }, 5000);
+    });
+    addEventListener('pointerdown', () => { if (hint.classList.contains('on')) window.hideShopHint(); }, true);
+  }
   let hold = null, drag = null, eatClick = false;
   track.addEventListener('pointerdown', e => {
     eatClick = false;
@@ -346,6 +370,7 @@
     const r = el.getBoundingClientRect(), g = document.createElement('img');
     g.className = 'ghost'; g.src = (el.querySelector('.pa') || {}).src || 'assets/p_' + el.dataset.p + '_a.webp';
     const w = Math.min(260, r.width); g.style.width = w + 'px'; g.style.left = x + 'px'; g.style.top = y + 'px';
+    if (window.hideShopHint) window.hideShopHint();
     document.body.appendChild(g); el.classList.add('lifted'); if (hintT) hintT.classList.remove('hint');
     const tt = [...track.querySelectorAll('.room.merch .title')].find(t => { const q = t.getBoundingClientRect(); return q.right > 40 && q.left < innerWidth - 40; });
     document.body.classList.add('basket-on');
