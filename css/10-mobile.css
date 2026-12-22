@@ -23,14 +23,13 @@
 /* record studio: the disc rises from the bottom, everything else is centred above it */
 .rs-panel{left:6vw;right:6vw;top:0;bottom:var(--rsR);justify-content:center;text-align:center;transform:translateY(20px)}
 .rs.on .rs-panel{transform:none}
-.rs-step.s1{padding:12vh 0 calc(56px + 5vh);justify-content:center;gap:4vh}
+.rs-step.s1{padding:7vh 0 calc(56px + 9vh);justify-content:center;gap:4vh}
 .rs-top,.rs-bot{display:flex;flex-direction:column;align-items:center}
-.rs-num b{font-size:26vw}
-.rs-pc b{font-size:15vw}
+.rs-num b,.rs-pc b{font-size:19vw}
 .rs-pc span{justify-content:center}
 .rs-k{margin-bottom:16px;font-size:11px;letter-spacing:.12em;line-height:1.6}
-.rs-panel .rs-next,.rs-panel .rs-save{left:50%;right:auto;bottom:2.5vh;min-width:0;width:64vw;translate:-50% 0}
-.rs-step[data-s="2"],.rs-step[data-s="3"]{padding:12vh 0 calc(56px + 5vh);box-sizing:border-box;height:100%;display:flex;flex-direction:column;justify-content:center}
+.rs-panel .rs-next,.rs-panel .rs-save{left:50%;right:auto;bottom:7vh;min-width:0;width:auto;padding:0 34px;height:50px;font-size:16px;translate:-50% 0}
+.rs-step[data-s="2"],.rs-step[data-s="3"]{padding:9vh 0 calc(50px + 11vh);box-sizing:border-box;height:100%;display:flex;flex-direction:column;justify-content:center}
 .rs-step[data-s="2"][hidden],.rs-step[data-s="3"][hidden]{display:none}
 .rs-songs{grid-template-columns:1fr;max-height:none;min-height:0;flex:1 1 auto;text-align:left;gap:8px}
 .rs-songs li{gap:10px;padding:6px 8px}
@@ -52,11 +51,11 @@
 .why{width:58%}
 .wb{font-size:30px}
 
-/* B side, raw materials: a plain two-column gallery that scrolls with the page */
-.bs-raw{padding:84px 5vw 40px;justify-content:flex-start}
-.wall{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;height:auto!important;margin:0}
-.wall .rw{position:relative!important;left:auto!important;top:auto!important;width:auto!important;transform:none!important;opacity:1}
-.wall .rw:hover{transform:none!important}
+/* B side, raw materials: the pictures lie scattered on a long table that scrolls with the page */
+.bs-raw{padding:84px 5vw 60px;justify-content:flex-start}
+.wall{width:90vw;margin:0 auto}
+
+.wall .rw:hover{transform:rotate(var(--r));z-index:auto}
 .wall:has(.rw:hover) .rw:not(:hover){filter:none}
 
 /* B side, keywords: words are picked up by a finger, not scrolled under it */
@@ -73,3 +72,17 @@ body.at-shop:not(.editing):not(.down) .edtoggle{display:flex!important;align-ite
 .ed .ed-grip,.ed .opsz,.ed .hint,#eAdd,.tray{display:none!important}
 .ed .row2{gap:5px}
 .ed button{min-height:34px;padding:0 10px}
+
+/* no blue flash when a finger taps a piece */
+*{-webkit-tap-highlight-color:transparent}
+
+/* check out: the pieces one above the other, each with its name beside it */
+.co-it{display:flex;align-items:center;gap:18px;text-align:left}
+.co-it img{width:var(--im)!important;flex:none}
+.co-it figcaption{margin-top:0;font-size:13px}
+.co-rm{top:50%;right:0;margin-top:-15px}
+.co-bar{bottom:7vh}
+
+/* B side, the system: each part plays by itself when you reach it */
+.sy-p{opacity:0;transform:translateY(40px) scale(.94);filter:blur(10px);transition:opacity .9s,transform 1s cubic-bezier(.2,.9,.25,1),filter .9s}
+.sy-p.pon{opacity:1;transform:none;filter:none}

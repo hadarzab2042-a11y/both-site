@@ -45,7 +45,8 @@
     // bolder towards the ends, each lighting a beat after the one before it, so the pulse travels along the rim
     const r = 51.2, N = 12, span = .62, seg = span / N, out = [];
     for (let k = 0; k < N; k++) [-1, 1].forEach(sd => {
-      const a0 = sd * k * seg, a1 = sd * (k + 1) * seg * .985;
+      const base = PHONE ? -Math.PI / 2 : 0;   // on a phone the disc rises from the bottom: the pulse runs along its top
+      const a0 = base + sd * k * seg, a1 = base + sd * (k + 1) * seg * .985;
       const x0 = 50 + r * Math.cos(a0), y0 = 50 + r * Math.sin(a0), x1 = 50 + r * Math.cos(a1), y1 = 50 + r * Math.sin(a1);
       out.push('<path d="M' + x0 + ' ' + y0 + ' A' + r + ' ' + r + ' 0 0 ' + (sd > 0 ? 1 : 0) + ' ' + x1 + ' ' + y1 + '" style="stroke-width:' + (1 + k * .55).toFixed(2) + 'px;animation-delay:' + (k * .07).toFixed(2) + 's"/>');
     });

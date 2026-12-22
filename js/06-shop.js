@@ -202,6 +202,11 @@
   // ---- check out ----
   // the row of pieces, centred, BUY under it
   function layoutRow(){
+    if (PHONE){   // on a phone the pieces stand one above the other, big, each with its name beside it
+      const its = [...$('coItems').children], n = its.length, h = Math.min(innerHeight * .64 / Math.max(n, 1), innerHeight * .22);
+      its.forEach((f, i) => { f.style.width = innerWidth * .84 + 'px'; f.style.setProperty('--im', Math.round(h * .9) + 'px'); f.style.setProperty('--x', '0px'); f.style.setProperty('--y', Math.round((i - (n - 1) / 2) * h - innerHeight * .07) + 'px'); });
+      return;
+    }
     const its = [...$('coItems').children], n = its.length, w = Math.min(innerWidth * .15, innerWidth * .82 / Math.max(n, 1), innerHeight * .26);
     its.forEach((f, i) => { f.style.width = w + 'px'; f.style.setProperty('--x', Math.round((i - (n - 1) / 2) * w * 1.08) + 'px'); f.style.setProperty('--y', -Math.round(innerHeight * .05) + 'px'); });
   }

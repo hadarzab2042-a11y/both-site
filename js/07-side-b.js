@@ -101,6 +101,18 @@
   const sys = $('bsSys'), syP = [...sys.querySelectorAll('.sy-p')], syT = [...sys.querySelectorAll('.sy-tys .ty')], syC = [...sys.querySelectorAll('.sw3')], subs = [...sys.querySelectorAll('.sy-sub span')];
   // papers
   const pap = $('bsPapers'), pps = [...pap.querySelectorAll('.pp')];
+  // on a phone the raw pictures lie scattered down a long table: two loose columns, each one shifted, tilted and overlapping a little
+  if (PHONE){
+    const figs = [...bs.querySelectorAll('.wall .rw')]; let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    let y = 0;
+    figs.forEach((f, i) => {
+      const w = 50 + rnd() * 14, side = i % 2, x = side ? 100 - w - rnd() * 8 + 3 : rnd() * 8 - 3;
+      f.style.left = x.toFixed(1) + '%'; f.style.top = (y + (side ? 14 : 0) + rnd() * 10).toFixed(1) + 'vw'; f.style.setProperty('width', w.toFixed(1) + '%', 'important');
+      f.style.setProperty('--r', ((rnd() - .5) * 22).toFixed(1) + 'deg'); f.style.zIndex = 1 + Math.floor(rnd() * 9);
+      if (side) y += 46 + rnd() * 10;
+    });
+    const wall = bs.querySelector('.wall'); if (wall) wall.style.height = (y + 95) + 'vw';
+  }
   // wall: pictures land as they come into view
   const wio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), {root: sc, threshold: .15});
   bs.querySelectorAll('.rw').forEach(f => wio.observe(f));
@@ -153,6 +165,14 @@
     // system: logo, then type, then colour, each fades in, holds, fades out
     t = prog(sys);
     const SC = [[0, .06, .26, .33], [.33, .39, .6, .67], [.67, .73, 1.01, 1.02]];
+    if (PHONE){
+      // on a phone each part plays by itself once you reach it: the logo fades in, the type and the colours arrive all at once
+      const sr = sys.getBoundingClientRect(), here = sr.top < innerHeight * .5 && sr.bottom > innerHeight * .5, sci = t < .33 ? 0 : t < .67 ? 1 : 2;
+      syP.forEach((pn, k) => pn.classList.toggle('pon', here && k === sci));
+      subs.forEach((e, k) => e.classList.toggle('on', k === sci));
+      syT.forEach(e => e.classList.toggle('on', here && sci === 1));
+      syC.forEach(e => e.classList.toggle('on', here && sci === 2));
+    } else {
     syP.forEach((pn, k) => {
       const [a, b, c, d] = SC[k], fin = ease(seg(t, a, b)), fout = ease(seg(t, c, d)), v = fin * (1 - fout);
       pn.style.opacity = v.toFixed(3);
@@ -162,6 +182,7 @@
     const sci = t < .33 ? 0 : t < .67 ? 1 : 2; subs.forEach((e, k) => e.classList.toggle('on', k === sci));
     syT.forEach((e, k) => e.classList.toggle('on', t >= .38 + k * .045));
     syC.forEach((e, k) => e.classList.toggle('on', t >= .72 + k * .035));
+    }
     // papers
     t = prog(pap);
     pps.forEach((pp, k) => {
