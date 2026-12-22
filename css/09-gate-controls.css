@@ -50,3 +50,7 @@ body.bs .sideb,body.bs .spk{color:#fff!important}
  .c > img{opacity:1;transform:none}
 }
 .cart.empty{cursor:default}
+.gate-hint{position:absolute;left:50%;bottom:11vh;translate:-50% 0;margin:0;font:700 13px 'Space Mono','Heebo',monospace;letter-spacing:.2em;color:#ECEDEA;opacity:0;transition:opacity .6s;pointer-events:none;z-index:2}
+.gate-hint.on{opacity:1;animation:ghint 1.8s ease-in-out infinite}
+@keyframes ghint{50%{opacity:.4}}
+.gate.lift .gate-hint{opacity:0;animation:none}

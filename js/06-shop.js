@@ -340,7 +340,7 @@
     const el = pieceAt(e.clientX, e.clientY); if (!el || editing || e.button !== 0) return;
     const sx = e.clientX, sy = e.clientY;
     gcur.classList.remove('holding'); void gcur.offsetWidth; gcur.classList.add('holding');
-    hold = {el, sx, sy, id: e.pointerId, t: setTimeout(() => startDrag(el, sx, sy, e.pointerId), 300)};
+    hold = {el, sx, sy, id: e.pointerId, t: setTimeout(() => startDrag(el, sx, sy, e.pointerId), 140)};
   }, true);
   function startDrag(el, x, y, id){
     const r = el.getBoundingClientRect(), g = document.createElement('img');
@@ -360,7 +360,8 @@
     return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) < Math.max(r.width, r.height) * 1.1;
   };
   addEventListener('pointermove', e => {
-    if (hold && Math.hypot(e.clientX - hold.sx, e.clientY - hold.sy) > 8){ clearTimeout(hold.t); hold = null; gcur.classList.remove('holding'); }
+    // pressed and already moving: that's a drag, start it right away
+    if (hold && Math.hypot(e.clientX - hold.sx, e.clientY - hold.sy) > 6){ clearTimeout(hold.t); const h = hold; startDrag(h.el, h.sx, h.sy, h.id); }
     if (!drag) return;
     drag.g.style.left = e.clientX + 'px'; drag.g.style.top = e.clientY + 'px';
     const o = overBag(e.clientX, e.clientY); target().classList.toggle('hot', o); drag.g.classList.toggle('over', o);

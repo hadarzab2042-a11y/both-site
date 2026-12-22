@@ -117,10 +117,21 @@ if (false) { // parked: the copy of the opening at the end of the strip
     setIcon(on);
   }
   function setIcon(on){ spk.setAttribute('aria-pressed', String(on)); spk.setAttribute('aria-label', on ? 'Sound off' : 'Sound on'); }
-  // no question any more: three seconds of smoke, then the site opens with its sound on
-  setTimeout(() => enter(true), 3000);
-  // browsers only let sound start after a first touch: if it was held back, start it on the first click or key
-  const kick = e => { off(); if (e.target.closest && e.target.closest('#spk')) return; if (audio.paused) setSound(true); };
+  // the smoke stays until the music is really playing; the fall starts together with the sound
+  const t0 = performance.now(), MIN = 1200;
+  let playing = false;
+  audio.addEventListener('playing', () => {
+    playing = true; setIcon(true); hint.classList.remove('on');
+    setTimeout(() => enter(true), Math.max(0, MIN - (performance.now() - t0)));
+  });
+  const tryPlay = () => { if (playing || lifting) return; audio.volume = .8; const pr = audio.play(); if (pr && pr.catch) pr.catch(() => {}); };
+  tryPlay();                                                       // right away, if the browser allows it
+  // browsers hold sound back until a first click or key: if so, the smoke waits for it
+  const hint = document.createElement('p'); hint.className = 'gate-hint'; hint.textContent = 'CLICK ANYWHERE · SOUND ON'; gate.appendChild(hint);
+  setTimeout(() => { if (!playing && !lifting) hint.classList.add('on'); }, 1400);
+  let safety = 0;
+  const kick = e => { if (e.target.closest && e.target.closest('#spk')) return; if (!playing){ tryPlay(); clearTimeout(safety); safety = setTimeout(() => { if (!lifting) enter(!audio.paused); }, 2500); } else off(); };
+  audio.addEventListener('error', () => setTimeout(() => enter(false), MIN));    // no music file at all: don't keep the smoke forever
   const off = () => ['pointerdown','keydown','touchend'].forEach(t => removeEventListener(t, kick, true));
   ['pointerdown','keydown','touchend'].forEach(t => addEventListener(t, kick, true));
   spk.addEventListener('click', () => setSound(audio.paused));
