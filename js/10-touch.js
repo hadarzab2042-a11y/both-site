@@ -20,7 +20,7 @@
       if (Math.abs(dy) < 5 && Math.abs(dx) < 5) return;
       axis = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x';
     }
-    if (axis !== 'y') return;
+    if (axis !== 'y'){ if (e.cancelable && !(tgt.closest && tgt.closest('.ruler'))) e.preventDefault(); return; }   // no sideways panning of the screens
     y0 = t.clientY; x0 = t.clientX;
     const w = new WheelEvent('wheel', {deltaY: dy * 1.5, deltaMode: 0, bubbles: true, cancelable: true, composed: true, clientX: t.clientX, clientY: t.clientY});
     if (!tgt.dispatchEvent(w)) own = true;

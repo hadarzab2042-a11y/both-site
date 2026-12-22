@@ -41,6 +41,17 @@
   }
   keys.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
   keys.addEventListener('pointerleave', () => { mx = my = -9999; });
+  // on a phone: put a finger on a word, carry it around, let go and it flies off with the swipe
+  let grab = null;
+  keys.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch') return;
+    const b = B.find(b => Math.abs(e.clientX - b.x) < b.w / 2 && Math.abs(e.clientY - b.y) < b.h / 2); if (!b) return;
+    grab = {b, id: e.pointerId, dx: e.clientX - b.x, dy: e.clientY - b.y, x: e.clientX, y: e.clientY};
+    try { keys.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  keys.addEventListener('pointermove', e => { if (grab && e.pointerId === grab.id){ grab.x = e.clientX; grab.y = e.clientY; } });
+  const letGo = e => { if (grab && e.pointerId === grab.id) grab = null; };
+  keys.addEventListener('pointerup', letGo); keys.addEventListener('pointercancel', letGo);
   function physics(){
     const W = innerWidth, H = innerHeight, G = .17, VMAX = 7.5, tm = performance.now() / 1000;
     const mvx = mx - pmx, mvy = my - pmy; pmx = mx; pmy = my; const sp = Math.hypot(mvx, mvy);
@@ -55,6 +66,7 @@
       b.vx += Math.cos(tm * .5 + b.ph) * .012; b.vy += Math.sin(tm * .6 + b.ph) * .03;
       b.vy = Math.max(-9, Math.min(VMAX, b.vy + G)); b.vx *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr; b.vr *= .97; b.sup = false; b.tip = 0;
     });
+    if (grab){ const b = grab.b, nx = grab.x - grab.dx, ny = grab.y - grab.dy; b.vx = (nx - b.x) * .6; b.vy = (ny - b.y) * .6; b.x = nx; b.y = ny; b.vr *= .8; }
     for (let it = 0; it < 8; it++){
       for (let a = 0; a < B.length; a++) for (let c = a + 1; c < B.length; c++){
         const p = B[a], q = B[c], dx = q.x - p.x, dy = q.y - p.y, ox = (p.w + q.w) / 2 - Math.abs(dx), oy = (p.h + q.h) / 2 - Math.abs(dy);

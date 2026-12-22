@@ -4,7 +4,10 @@
   window.RECMIX = null;
   const MIN = 80, MAX = 190, DEG = 3.2;                       // 3.2° of turn per beat
   const S = () => window.SOUND;
-  const geo = () => { const D = Math.min(innerHeight * 1.12, innerWidth * .78); return {D, left: -D / 2, top: innerHeight / 2 - D / 2}; };
+  const geo = () => {
+    if (PHONE){ const D = Math.min(innerWidth * 1.05, innerHeight * .56); return {D, left: (innerWidth - D) / 2, top: innerHeight - D / 2}; }
+    const D = Math.min(innerHeight * 1.12, innerWidth * .78); return {D, left: -D / 2, top: innerHeight / 2 - D / 2};
+  };
   function setBpm(b){
     bpm = Math.max(MIN, Math.min(MAX, Math.round(b)));
     $('rsBpm').textContent = bpm; $('rsPace').textContent = S() ? S().pace(bpm) : ''; $('rsZone').textContent = S() ? S().zone(bpm) : '';

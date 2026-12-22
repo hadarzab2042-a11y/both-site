@@ -1,0 +1,64 @@
+/* ---------- phone only: this file loads only on screens up to 760px wide, so the desktop site never changes ---------- */
+
+/* the screens never slide sideways under a finger */
+.track{overflow-x:hidden;touch-action:pan-y}
+
+/* shop: the first-visit hint fits the screen */
+.shophint{white-space:normal;width:84vw;font-size:9vw;line-height:1}
+
+/* shop: the basket is as big as WEAR BOTH and sits where the title was */
+.basket{left:6vw;bottom:11vh;width:64vw}
+.bk-n{min-width:36px;height:36px;font-size:15px;line-height:36px}
+
+/* product details: no leader lines; name on top, the piece in the middle, size and colour underneath */
+.fly-lines{display:none}
+.fl-name{left:6vw;right:22vw;top:11vh;max-width:none}
+.fl-name h3{font-size:9vw}
+.fl-size{left:6vw;right:6vw;top:auto;bottom:21vh;text-align:center}
+.fl-sz{justify-content:center;max-width:none}
+.fl-col{left:6vw;right:6vw;bottom:9vh;text-align:center}
+.fl-dots{justify-content:center}
+.fl-q{display:none}
+
+/* record studio: the disc rises from the bottom, everything else is centred above it */
+.rs-panel{left:6vw;right:6vw;top:0;bottom:var(--rsR);justify-content:center;text-align:center;transform:translateY(20px)}
+.rs.on .rs-panel{transform:none}
+.rs-step.s1{padding:12vh 0 calc(56px + 5vh);justify-content:center;gap:4vh}
+.rs-top,.rs-bot{display:flex;flex-direction:column;align-items:center}
+.rs-num b{font-size:26vw}
+.rs-pc b{font-size:15vw}
+.rs-pc span{justify-content:center}
+.rs-k{margin-bottom:16px;font-size:11px;letter-spacing:.12em;line-height:1.6}
+.rs-panel .rs-next,.rs-panel .rs-save{left:50%;right:auto;bottom:2.5vh;min-width:0;width:64vw;translate:-50% 0}
+.rs-step[data-s="2"],.rs-step[data-s="3"]{padding:12vh 0 calc(56px + 5vh);box-sizing:border-box;height:100%;display:flex;flex-direction:column;justify-content:center}
+.rs-step[data-s="2"][hidden],.rs-step[data-s="3"][hidden]{display:none}
+.rs-songs{grid-template-columns:1fr;max-height:none;min-height:0;flex:1 1 auto;text-align:left;gap:8px}
+.rs-songs li{gap:10px;padding:6px 8px}
+.rs-songs .cover{width:46px;height:46px;padding:4px}
+.rs-songs h4{font-size:14px}
+.rs-songs .bp{font-size:16px}
+.rs-songs button{width:36px;height:36px}
+.rs-list{display:inline-block;text-align:left;font-size:18px}
+.rs-exp{justify-content:center}
+.rs-or{margin:24px 0 10px}
+.rs-x{top:16px;right:16px}
+
+/* B side, the circle: smaller words inside, so the answer has room to breathe */
+.ring{width:88vw}
+.mn{width:54px;height:54px;font-size:14px}
+.mas{width:56%;height:46%}
+.ma .mq{font-size:11px;margin-bottom:8px!important}
+.ma p:not(.mq){font-size:21px;line-height:1.2}
+.why{width:58%}
+.wb{font-size:30px}
+
+/* B side, raw materials: a plain two-column gallery that scrolls with the page */
+.bs-raw{padding:84px 5vw 40px;justify-content:flex-start}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;height:auto!important;margin:0}
+.wall .rw{position:relative!important;left:auto!important;top:auto!important;width:auto!important;transform:none!important;opacity:1}
+.wall .rw:hover{transform:none!important}
+.wall:has(.rw:hover) .rw:not(:hover){filter:none}
+
+/* B side, keywords: words are picked up by a finger, not scrolled under it */
+.kwd{touch-action:none;font-size:15vw}
+.kwd.kc{font-size:18vw}

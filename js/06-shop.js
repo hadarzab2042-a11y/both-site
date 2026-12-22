@@ -20,6 +20,7 @@
   const LONG = {S:'Small', M:'Medium', L:'Large'}, nm = z => LONG[z] || z;
   function boxFor(img){
     const ar = (img.naturalWidth || 1) / (img.naturalHeight || 1), H = innerHeight, W = innerWidth;
+    if (PHONE){ let w = W * .76, h = w / ar; if (h > H * .36){ h = H * .36; w = h * ar; } return {left: (W - w) / 2, top: H * .44 - h / 2, width: w, height: h}; }
     let h = H * .56, w = h * ar; if (w > W * .42){ w = W * .42; h = w / ar; }
     return {left: (W - w) / 2, top: (H - h) / 2 + H * .02, width: w, height: h};
   }
