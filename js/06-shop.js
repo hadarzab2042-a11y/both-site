@@ -126,7 +126,7 @@
   }
   // the basket's own collage: one picture per piece, in the order they were dropped in
   // a loose pile: the first ones sit low and big at the back, later ones land on top, tilted, overlapping
-  const PILE = [[22,30,56,-8],[0,34,50,14],[46,33,50,-16],[12,16,48,6],[40,14,48,-4],[58,22,42,12],[2,8,44,-14],[28,4,46,10],[12,0,42,-6],[50,2,42,16]];   // left, top, width, tilt: the first ones fill the bottom, later ones pile up and stick out over the rim
+  const PILE = [[17,4,66,-5],[2,6,52,10],[46,5,52,-10],[12,22,48,6],[40,24,48,-4],[56,30,42,10],[2,34,44,-12],[28,40,46,8],[12,46,42,-6],[50,44,42,14]];   // left, bottom, width, tilt: the first ones rest on the floor, later ones pile up and stick out over the rim
   const imgOf = x => { const d = INFO[x.p] || {colors:[]}, c = d.colors[x.c || 0]; return 'assets/' + (c && d.colors.length > 1 ? c[2] : 'p_' + x.p + '_a') + '.webp'; };
   const keyOf = x => x.p + '|' + x.size + '|' + (x.c || 0);
   let order = [], drawn = 0;
@@ -144,7 +144,7 @@
     box.innerHTML = '';
     show.forEach((o, i) => {
       const im = document.createElement('img'); im.src = o.src; im.alt = '';
-      const [l, t, w, r] = PILE[i]; im.style.left = l + '%'; im.style.top = t + '%'; im.style.width = w + '%'; im.style.height = (w * 1.2) + '%'; im.style.setProperty('--r', r + 'deg'); im.style.zIndex = i + 1;
+      const [l, t, w, r] = PILE[i]; im.style.left = l + '%'; im.style.bottom = t + '%'; im.style.width = w + '%'; im.style.height = (w * 1.06) + '%'; im.style.setProperty('--r', r + 'deg'); im.style.zIndex = i + 1;
       if (order.length - show.length + i < drawn) im.classList.add('still');
       box.appendChild(im);
     });

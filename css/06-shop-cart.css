@@ -154,9 +154,9 @@ body.dragging .chase{opacity:0!important}
 .basket{filter:drop-shadow(0 24px 30px rgba(0,0,0,.22))}
 body.basket-on .basket{opacity:1;transform:none;pointer-events:auto}
 body.basket-on .room.merch .title{opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .35s,transform .45s}
-.bk-items{position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:polygon(0% -60%,100% -60%,97% 42%,93% 80%,7% 80%,3% 42%)}
+.bk-items{position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:polygon(0% -60%,100% -60%,97% 42%,90% 93%,10% 93%,3% 42%)}
 /* inside the basket it's darker: a shade under the rim makes the pieces sit in it, not behind it */
-.bk-items img{position:absolute;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28));animation:bkin .55s cubic-bezier(.3,1.5,.5,1) both}
+.bk-items img{position:absolute;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:brightness(.9) drop-shadow(0 4px 5px rgba(0,0,0,.35));animation:bkin .55s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes bkin{from{transform:translateY(-120%) rotate(var(--r)) scale(.6);opacity:0}to{transform:rotate(var(--r));opacity:1}}
 .bk-items img.still{animation:none;transform:rotate(var(--r))}
 .bk-n{position:absolute;z-index:3;right:6%;top:30%;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:#121311;color:var(--volt);font:700 13px/30px 'Space Mono','Heebo',monospace;text-align:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
