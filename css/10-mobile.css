@@ -62,3 +62,14 @@
 /* B side, keywords: words are picked up by a finger, not scrolled under it */
 .kwd{touch-action:none;font-size:15vw}
 .kwd.kc{font-size:18vw}
+
+/* no green buttons at the bottom: on a phone everything moves by swiping */
+.tapbtn{display:none!important}
+
+/* the collage editor on a phone: a button at the shop, and the tools as a sheet along the bottom */
+body.at-shop:not(.editing):not(.down) .edtoggle{display:flex!important;align-items:center;right:14px;bottom:22px}
+.ed{left:0;right:0;bottom:0;width:auto;max-height:38vh;border-radius:20px 20px 0 0;padding:12px 16px 16px}
+.ed.moved,.ed.moved.left{left:0;right:0;top:auto!important;bottom:0}
+.ed .ed-grip,.ed .opsz,.ed .hint,#eAdd,.tray{display:none!important}
+.ed .row2{gap:5px}
+.ed button{min-height:34px;padding:0 10px}

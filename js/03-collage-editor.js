@@ -1,5 +1,5 @@
 /* ---------- collage editor ---------- */
-const KEY = 'both-collage-v1';
+const KEY = PHONE ? 'both-collage-phone' : 'both-collage-v1';   // a phone keeps its own arrangement
 const ASSETS = ['wiz_shoes','wiz_flex','wiz_kneel','wiz_crouch','wiz_lunge','wiz_run','wiz_stretch','wiz_fall','crew','jump','hands','chrome_head','chrome_tribal','chrome_shards','both','bandana_both','bandana','g_silver','g_orange','g_green','bag','socks','paper_spray','paper_paint','poster_pulse','poster_valon','scrap_track','scrap_strava','scrap_ride','scrap_graphic','scrap_race','scrap_sky','scrap_hands','smoke0','smoke1','smoke2','vinyl','shoe','p_bandana_a','p_bandana_b','p_green_a','p_green_b','p_lighter_a','p_lighter_b','p_shield_a','p_shield_b','p_shoe_a','p_shoe_b','p_slide_a','p_slide_b','p_socks_a','p_socks_b','p_violet','p_socks_volt'];
 let sel = null;
 const DEFAULT = serialize();
@@ -62,7 +62,7 @@ function render(layout){
   rebuildPar(); onScroll();
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(serialize())); } catch (e) {} }
-try { if (PHONE){ render(JSON.parse(JSON.stringify(PHONE_LAYOUT))); throw 0; } let saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(saved) && saved.length){ if (!localStorage.getItem('both-shop-v4')){ saved = saved.filter(o => o.room !== 'r-merch'); localStorage.setItem(KEY, JSON.stringify(saved)); localStorage.setItem('both-shop-v4', '1'); } if (saved.length) render(saved); } else render(JSON.parse(JSON.stringify(SITE_LAYOUT))); localStorage.setItem('both-shop-v4', '1'); } catch (e) {}
+try { if (PHONE){ let mine = null; try { mine = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} render(Array.isArray(mine) && mine.length ? mine : JSON.parse(JSON.stringify(PHONE_LAYOUT))); throw 0; } let saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(saved) && saved.length){ if (!localStorage.getItem('both-shop-v4')){ saved = saved.filter(o => o.room !== 'r-merch'); localStorage.setItem(KEY, JSON.stringify(saved)); localStorage.setItem('both-shop-v4', '1'); } if (saved.length) render(saved); } else render(JSON.parse(JSON.stringify(SITE_LAYOUT))); localStorage.setItem('both-shop-v4', '1'); } catch (e) {}
 
 // the flask turns for real: its picture is wrapped around a cylinder and rolled, the outline stays put
 {

@@ -204,12 +204,12 @@ function addImg(src){
   r.appendChild(el); rebuildPar(); select(el); save();
   note.textContent = 'נוספה. גררי אותה למקום.';
 }
-$('eReset').addEventListener('click', () => { if (!confirmReset()) return; try { localStorage.removeItem(KEY); } catch (e) {} render(DEFAULT); shoes = JSON.parse(JSON.stringify(SHOE_DEF)); placeShoes(); try { localStorage.removeItem(SHOE_KEY); } catch (e) {} select(null); note.textContent = 'חזרנו לקולאז׳ המקורי.'; });
+$('eReset').addEventListener('click', () => { if (!confirmReset()) return; try { localStorage.removeItem(KEY); } catch (e) {} render(PHONE ? JSON.parse(JSON.stringify(PHONE_LAYOUT)) : DEFAULT); shoes = JSON.parse(JSON.stringify(SHOE_DEF)); placeShoes(); try { localStorage.removeItem(SHOE_KEY); } catch (e) {} select(null); note.textContent = 'חזרנו לקולאז׳ המקורי.'; });
 let resetArmed = 0;
 function confirmReset(){ if (Date.now() - resetArmed < 3000) return true; resetArmed = Date.now(); note.textContent = 'לחצי שוב על איפוס כדי לבטל את כל השינויים.'; return false; }
 $('eCopy').addEventListener('click', async () => {
   let open = null; try { open = JSON.parse(localStorage.getItem('both-open-sizes') || 'null'); } catch (e) {}
-  const txt = JSON.stringify({shoes, open, collage: serialize()});
+  const txt = PHONE ? JSON.stringify({phone: serialize().filter(o => o.room === 'r-merch')}) : JSON.stringify({shoes, open, collage: serialize()});
   try { await navigator.clipboard.writeText(txt); note.textContent = 'הועתק. הדביקי לי בצ׳אט ואקבע את זה כסידור של האתר.'; }
   catch (e) { note.textContent = 'לא הצלחתי להעתיק אוטומטית.'; }
 });
