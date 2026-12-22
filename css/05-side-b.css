@@ -7,7 +7,7 @@ body.bs .sideb .s-a{display:inline}
 body.bs .spk{z-index:92}
 .bside{position:fixed;inset:0;z-index:90;background:#121311;color:#ECEDEA;font-family:'Heebo','Archivo',sans-serif;transform:perspective(1800px) rotateY(-96deg);transform-origin:50% 50%;opacity:0;visibility:hidden;transition:transform .95s cubic-bezier(.7,0,.2,1),opacity .4s .15s,visibility 0s .95s;backface-visibility:hidden}
 body.bs .bside{transform:none;opacity:1;visibility:visible;transition:transform .95s cubic-bezier(.7,0,.2,1),opacity .35s,visibility 0s}
-body.bs-turn > *:not(.bside):not(.sideb):not(.spk){transition:filter .5s;filter:blur(6px) brightness(.5)}
+body.bs-turn > *:not(.bside):not(.sideb):not(.spk):not(.rs-toast){transition:filter .5s;filter:blur(6px) brightness(.5)}
 .bs-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
 .bs-scroll::-webkit-scrollbar{display:none}
 .bside p{margin:0}
@@ -38,7 +38,7 @@ body.bs-turn > *:not(.bside):not(.sideb):not(.spk){transition:filter .5s;filter:
 /* the last, long exhale: the smoke fills the whole room */
 .bfill{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#FFFFFF 0%,#F4F5F2 55%,#E4E5E1 100%);opacity:0;z-index:0}
 .bsmoke{z-index:1}
-.bs-man{height:640vh;margin-top:-200vh;position:relative;z-index:1}
+.bs-man{height:520vh;margin-top:-200vh;position:relative;z-index:1}
 .ring{position:absolute;left:50%;top:50%;width:min(84vh,86vw);aspect-ratio:1;transform:translate(-50%,-50%)}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .mn{position:absolute;transform:translate(-50%,-50%);width:clamp(80px,11vh,120px);height:clamp(80px,11vh,120px);border-radius:50%;border:1.5px solid rgba(236,237,234,.4);background:#121311;color:#ECEDEA;font:inherit;font-weight:700;font-size:clamp(18px,2.4vh,26px);cursor:pointer;transition:background .4s,color .4s,border-color .4s,transform .5s cubic-bezier(.3,1.5,.5,1)}
@@ -62,9 +62,9 @@ body.bs-turn > *:not(.bside):not(.sideb):not(.spk){transition:filter .5s;filter:
 .sy-sub span.on{opacity:1;transform:none}
 .sy-logo2{width:min(560px,56vw);height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
 .sy-tys{width:min(1000px,84vw)}
-.sy-tys .ty{padding:10px 0 22px;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.25,1)}
+.sy-tys .ty{padding:6px 0 14px;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.25,1)}
 .sy-tys .ty.on{opacity:1;transform:none}
-.sy-tys .ty .t1{font-size:clamp(40px,6vw,100px)}
+.sy-tys .ty .t1{font-size:clamp(28px,3.8vw,64px)}
 .sy-p2 .sws{width:min(1100px,86vw)}
 .sy-p2 .sw3{transform:scale(0);opacity:0;transition:transform .55s cubic-bezier(.3,1.7,.5,1),opacity .2s}
 .sy-p2 .sw3.on{transform:none;opacity:1}

@@ -126,7 +126,7 @@
     // manifest
     t = manProg();
     // the green arc runs at an even speed; a word lights the moment the arc touches it
-    const rp = seg(t, .04, .74), full = rp >= 1;
+    const rp = seg(t, .04, .9), full = rp >= 1;
     let on = -1; for (let k = 0; k < 5; k++) if (rp >= k / 5 + .002) on = k;
     if (full) on = 5;
     nodes.forEach((nd, k) => { nd.classList.toggle('on', k === on); nd.classList.toggle('done', k < on); });

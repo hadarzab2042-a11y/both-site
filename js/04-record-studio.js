@@ -50,6 +50,7 @@
   }
   // the hint is only for the first moments: gone after 5s, or as soon as she turns it
   let hintT = 0; const hinted = () => { clearTimeout(hintT); rs.classList.add('hinted'); };
+  document.body.appendChild($('rsToast'));
   const toast = t => { const el = $('rsToast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); };
   // the disc on the wall, as a square (its box is tall and narrow; the disc sits centred in it)
   const discRect = el => { const b = (el.querySelector('.pa') || el).getBoundingClientRect(), d = Math.min(b.width, b.height); return {left: b.left + (b.width - d) / 2, top: b.top + (b.height - d) / 2, width: d, height: d}; };
@@ -99,16 +100,16 @@
     if (!picked.length){ toast('Pick a few tracks first'); setStep(2); return; }
     const M = {bpm, tracks: picked.slice()};
     if (onSaved){                                   // from the checkout: the cart line takes the new mix
-      const cb = onSaved; toast('Saved to your vinyl.');
+      const cb = onSaved; toast('Playlist saved');
       setTimeout(() => { close(); setTimeout(() => cb(M), 880); }, 900);
       return;
     }
     window.RECMIX = M;
     if (src) src.classList.add('mixed');
-    toast('Saved to your vinyl. Drag it into the basket.');
+    toast('Playlist saved');
     setTimeout(close, 1100);
   });
-  rs.querySelectorAll('.rs-exp button').forEach(b => b.addEventListener('click', () => { if (!picked.length){ toast('Pick a few tracks first'); return; } toast('Added to ' + b.dataset.app + ' — ' + picked.length + ' tracks at ' + bpm + ' BPM'); }));
+  rs.querySelectorAll('.rs-exp button').forEach(b => b.addEventListener('click', () => { if (!picked.length){ toast('Pick a few tracks first'); return; } toast('Playlist saved to ' + b.dataset.app); }));
   $('rsX').addEventListener('click', close);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !rs.hidden) close(); });
 }
