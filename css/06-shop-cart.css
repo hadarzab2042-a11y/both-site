@@ -156,7 +156,6 @@ body.basket-on .basket{opacity:1;transform:none;pointer-events:auto}
 body.basket-on .room.merch .title{opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .35s,transform .45s}
 .bk-items{position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:polygon(0% -60%,100% -60%,97% 42%,93% 80%,7% 80%,3% 42%)}
 /* inside the basket it's darker: a shade under the rim makes the pieces sit in it, not behind it */
-.bk-items::after{content:"";position:absolute;left:3%;right:3%;top:40%;bottom:18%;z-index:40;background:linear-gradient(rgba(18,19,17,.38),rgba(18,19,17,.12) 45%,rgba(18,19,17,.28));pointer-events:none}
 .bk-items img{position:absolute;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28));animation:bkin .55s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes bkin{from{transform:translateY(-120%) rotate(var(--r)) scale(.6);opacity:0}to{transform:rotate(var(--r));opacity:1}}
 .bk-items img.still{animation:none;transform:rotate(var(--r))}
