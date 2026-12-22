@@ -204,7 +204,8 @@ $('eReset').addEventListener('click', () => { if (!confirmReset()) return; try {
 let resetArmed = 0;
 function confirmReset(){ if (Date.now() - resetArmed < 3000) return true; resetArmed = Date.now(); note.textContent = 'לחצי שוב על איפוס כדי לבטל את כל השינויים.'; return false; }
 $('eCopy').addEventListener('click', async () => {
-  const txt = JSON.stringify({shoes, collage: serialize()});
+  let open = null; try { open = JSON.parse(localStorage.getItem('both-open-sizes') || 'null'); } catch (e) {}
+  const txt = JSON.stringify({shoes, open, collage: serialize()});
   try { await navigator.clipboard.writeText(txt); note.textContent = 'הועתק. הדביקי לי בצ׳אט ואקבע את זה כסידור של האתר.'; }
   catch (e) { note.textContent = 'לא הצלחתי להעתיק אוטומטית.'; }
 });
