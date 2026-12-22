@@ -86,3 +86,16 @@ body.at-shop:not(.editing):not(.down) .edtoggle{display:flex!important;align-ite
 /* B side, the system: each part plays by itself when you reach it */
 .sy-p{opacity:0;transform:translateY(40px) scale(.94);filter:blur(10px);transition:opacity .9s,transform 1s cubic-bezier(.2,.9,.25,1),filter .9s}
 .sy-p.pon{opacity:1;transform:none;filter:none}
+
+/* the top row (B SIDE, the logo, the cart) sits about a centimetre lower */
+.bar .cart{top:60px}
+.logo{top:54px}
+.sideb{top:64px;left:14px}
+
+/* no YOUR MIX tag sticking out of the record in the shop */
+.merch .c.prod.rec.mixed::after{display:none}
+
+/* opening a piece: a plain soft white behind it, no blur and no shadow box while it flies */
+.fly.on{background:rgba(255,255,255,.9);-webkit-backdrop-filter:none;backdrop-filter:none}
+.fly,.fly.on{transition:background .4s}
+.fly-img{filter:none}
