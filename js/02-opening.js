@@ -44,7 +44,7 @@
 }
 
 /* ---------- shoes on the falling Wiz ---------- */
-const SHOE_KEY = 'both-shoes-v1', SHOE_DEF = [{"x":89.33,"y":32.37,"w":15.03,"rot":-100,"flip":false},{"x":90.77,"y":64.29,"w":17.26,"rot":-82.3,"flip":false}];
+const SHOE_KEY = 'both-shoes-v1', SHOE_DEF = [{"x": 88.99, "y": 36.8, "w": 14.5, "rot": -100, "flip": false}, {"x": 88.84, "y": 64.7, "w": 12.5, "rot": -82.3, "flip": false}];
 let shoes = JSON.parse(JSON.stringify(SHOE_DEF));
 try { const sv = JSON.parse(localStorage.getItem(SHOE_KEY) || 'null'); if (Array.isArray(sv) && sv.length === 2) shoes = sv; } catch (e) {}
 function placeShoes(){
