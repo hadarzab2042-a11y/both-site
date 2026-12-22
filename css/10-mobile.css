@@ -66,7 +66,7 @@
 .tapbtn{display:none!important}
 
 /* the collage editor on a phone: a button at the shop, and the tools as a sheet along the bottom */
-body.at-shop:not(.editing):not(.down) .edtoggle{display:flex!important;align-items:center;right:14px;bottom:22px}
+.edtoggle{display:none!important}
 .ed{left:0;right:0;bottom:0;width:auto;max-height:38vh;border-radius:20px 20px 0 0;padding:12px 16px 16px}
 .ed.moved,.ed.moved.left{left:0;right:0;top:auto!important;bottom:0}
 .ed .ed-grip,.ed .opsz,.ed .hint,#eAdd,.tray{display:none!important}
