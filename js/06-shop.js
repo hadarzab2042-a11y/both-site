@@ -117,6 +117,25 @@
     fimg.addEventListener('transitionend', onEnd); setTimeout(land, 760);
   }
   $('flyX').addEventListener('click', closeP);
+  // a long press on the piece in its details: the details go, the shop and the basket are back, and the piece is already in hand
+  {
+    let lp = null;
+    fimg.draggable = false; fimg.addEventListener('dragstart', e => e.preventDefault());
+    fimg.addEventListener('pointerdown', e => {
+      if (!curP || flyBusy || e.button !== 0 || curP.classList.contains('co-it')) return;
+      const x = e.clientX, y = e.clientY, id = e.pointerId, touch = e.pointerType === 'touch';
+      lp = {x, y, id, touch, t: setTimeout(() => grabFromDetails(x, y, id), touch ? 380 : 320)};
+    });
+    addEventListener('pointermove', e => { if (lp && Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > (lp.touch ? 12 : 8)){ clearTimeout(lp.t); const l = lp; lp = null; if (!l.touch) grabFromDetails(e.clientX, e.clientY, l.id); } }, true);
+    const cancel = () => { if (lp){ clearTimeout(lp.t); lp = null; } };
+    addEventListener('pointerup', cancel, true); addEventListener('pointercancel', cancel, true);
+    function grabFromDetails(x, y, id){
+      lp = null; if (!curP || flyBusy) return; const el = curP;
+      fly.hidden = true; fly.classList.remove('on', 'lines', 'closing'); el.classList.remove('flying'); curP = null; flyBusy = false;
+      startDrag(el, x, y, id);
+    }
+  }
+  window.startPieceDrag = (el, x, y, id) => startDrag(el, x, y, id);   // the record studio hands the record over the same way
   fly.addEventListener('click', e => { if (e.target === fly || e.target === $('flyLines')) closeP(); });
   fly.addEventListener('wheel', e => { e.stopPropagation(); e.preventDefault(); }, {passive:false});
   addEventListener('keydown', e => { if (!fly.hidden){ if (e.key === 'Escape') closeP(); e.stopPropagation(); } }, true);

@@ -19,9 +19,11 @@ body.drop .intro .fall{transform:translate(-50%,calc(-50% + 95vh));transition:tr
 body.editing .room.merch .c{animation:none!important}
 /* the flask turns around itself on hover */
 .room.merch .c.prod.spin{perspective:900px}
-.c.prod.spin > canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 18px 26px rgba(0,0,0,.22));opacity:0;transition:opacity .15s}
+.c.prod.spin > canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 18px 26px rgba(0,0,0,.22));opacity:0}
 .c.prod.spin.turning > canvas{opacity:1}
-.c.prod.spin > canvas{transition:opacity .15s,transform .6s cubic-bezier(.25,.8,.3,1)}
+.c.prod.spin > canvas{transition:transform .6s cubic-bezier(.25,.8,.3,1)}
+/* the turning picture and the still one swap in the same frame, so the front just stays (no blink at the end of a turn) */
+.room.merch .c.prod.spin > .pa{transition-property:transform,filter!important}
 body:not(.editing) .room.in .c.prod.spin.hov > canvas{transform:rotate(7deg) translateY(-10px) scale(1.06)}
 /* tilts with the turn, like the others */
 .room.merch.in .c.prod.spin.turning > .pa,.room.merch.arriving .c.prod.spin.turning > .pa{opacity:0!important;transition:none!important}

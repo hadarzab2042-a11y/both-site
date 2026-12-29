@@ -11,6 +11,25 @@
     if (on){ sc.scrollTop = 0; dropped = false; B = []; kws.forEach(w => w.style.visibility = 'hidden'); requestAnimationFrame(update); setTimeout(() => sc.focus({preventScroll:true}), 400); loop(); }
   }
   btn.addEventListener('click', () => flip(!open));
+  // many people miss side B: after a while on the site (and only if they haven't been there yet) everything blurs
+  // for a few seconds and green marks point at the B SIDE button. Once a visit.
+  {
+    const veil = document.createElement('div'); veil.className = 'bsveil'; document.body.appendChild(veil);
+    const marks = document.createElement('div'); marks.className = 'bsmarks'; marks.innerHTML = '<i class="ring"></i><i class="ring r2"></i><b></b><b></b><b></b>'; document.body.appendChild(marks);
+    let seen = false, hideT = 0;
+    const hide = () => { clearTimeout(hideT); document.body.classList.remove('bs-focus'); };
+    const busy = () => { const B = document.body.classList; return document.hidden || open || B.contains('gated') || B.contains('editing') || B.contains('dragging') || B.contains('co-on') || B.contains('rs-on') || B.contains('down') || !$('fly').hidden || getComputedStyle(btn).display === 'none'; };
+    const tryShow = () => {
+      if (seen) return;
+      if (busy()){ setTimeout(tryShow, 4000); return; }
+      seen = true;
+      const r = btn.getBoundingClientRect(); marks.style.left = (r.left + r.width / 2) + 'px'; marks.style.top = (r.top + r.height / 2) + 'px';
+      document.body.classList.add('bs-focus'); hideT = setTimeout(hide, 5500);
+    };
+    setTimeout(tryShow, 45000);
+    addEventListener('pointerdown', () => { if (document.body.classList.contains('bs-focus')) hide(); }, true);
+    btn.addEventListener('click', () => { seen = true; hide(); });
+  }
   $('flipBack').addEventListener('click', () => flip(false));
   // side B scrolls on its own; nothing reaches the strip underneath
   bs.addEventListener('wheel', e => e.stopPropagation(), {passive:true});

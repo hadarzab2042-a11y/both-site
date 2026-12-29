@@ -113,3 +113,24 @@ body.bs-turn > *:not(.bside):not(.sideb):not(.spk):not(.rs-toast){transition:fil
 .ws{display:none}
 .wall{height:420vh}
 .rw{width:44%!important}}
+
+/* B SIDE focus: after a while on the site everything blurs and green marks point at the B SIDE button */
+.bsveil{position:fixed;inset:0;z-index:90;pointer-events:none;background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .6s}
+body.bs-focus .bsveil{opacity:1}
+body.bs-focus .sideb,body.bs-focus .sideb *{color:#121311!important}
+body.bs-focus .sideb{background:var(--volt);margin:-6px -14px;padding:6px 14px!important;border-radius:999px;box-shadow:0 0 0 6px rgba(200,240,35,.25),0 0 30px rgba(200,240,35,.6);scale:1.2;transform-origin:center;transition:scale .5s cubic-bezier(.2,.9,.25,1.3)}
+.sideb{transition:scale .4s,color .3s}
+.bsmarks{position:fixed;z-index:92;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .4s}
+body.bs-focus .bsmarks{opacity:1}
+.bsmarks .ring{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;border:2px solid var(--volt);opacity:0}
+body.bs-focus .bsmarks .ring{animation:bsring 1.6s ease-out infinite}
+body.bs-focus .bsmarks .ring.r2{animation-delay:.8s}
+@keyframes bsring{0%{opacity:.9;transform:scale(.45)}100%{opacity:0;transform:scale(1.6)}}
+/* three green chevrons below and to the right, running in toward the button */
+.bsmarks b{position:absolute;left:34px;top:30px;width:18px;height:18px;border-left:3px solid var(--volt);border-top:3px solid var(--volt);opacity:0;filter:drop-shadow(0 0 8px rgba(200,240,35,.6))}
+.bsmarks b:nth-of-type(2){left:56px;top:52px}
+.bsmarks b:nth-of-type(3){left:78px;top:74px}
+body.bs-focus .bsmarks b{animation:bschev 1.2s ease-in-out infinite}
+body.bs-focus .bsmarks b:nth-of-type(2){animation-delay:.15s}
+body.bs-focus .bsmarks b:nth-of-type(1){animation-delay:.3s}
+@keyframes bschev{0%,100%{opacity:.15;translate:6px 6px}50%{opacity:1;translate:0 0}}

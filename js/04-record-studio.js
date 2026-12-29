@@ -95,7 +95,22 @@
   // turn the record: drag around its centre, or use the wheel
   let dragA = null;
   const centre = () => { const g = geo(); return [g.left + g.D / 2, g.top + g.D / 2]; };
-  rec.addEventListener('pointerdown', e => { if (step !== 1) return; const [cx, cy] = centre(); dragA = Math.atan2(e.clientY - cy, e.clientX - cx); rec.setPointerCapture(e.pointerId); rec.style.transition = 'none'; });
+  rec.addEventListener('pointerdown', e => { startLongPress(e); if (step !== 1) return; const [cx, cy] = centre(); dragA = Math.atan2(e.clientY - cy, e.clientX - cx); rec.setPointerCapture(e.pointerId); rec.style.transition = 'none'; });
+  // a long press on the record that stays still: the studio goes and the record is in hand, ready for the basket
+  let lp = null;
+  function startLongPress(e){
+    if (!src || e.button !== 0) return;
+    const x = e.clientX, y = e.clientY, id = e.pointerId;
+    lp = {x, y, t: setTimeout(() => {
+      lp = null; if (!src || !window.startPieceDrag) return; const el = src;
+      dragA = null; try { rec.releasePointerCapture(id); } catch (err) {}
+      clearTimeout(hintT); rs.classList.remove('on', 'ready', 'hinted', 'closing'); rs.hidden = true; document.body.classList.remove('rs-on'); rec.classList.remove('tw'); rec.style.transition = 'none';
+      el.classList.remove('flying'); src = null;
+      window.startPieceDrag(el, x, y, id);
+    }, e.pointerType === 'touch' ? 450 : 420)};
+  }
+  addEventListener('pointermove', e => { if (lp && Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 10){ clearTimeout(lp.t); lp = null; } }, true);
+  addEventListener('pointerup', () => { if (lp){ clearTimeout(lp.t); lp = null; } }, true);
   rec.addEventListener('pointermove', e => {
     if (dragA == null) return; const [cx, cy] = centre(), a = Math.atan2(e.clientY - cy, e.clientX - cx);
     let d = (a - dragA) * 180 / Math.PI; if (d > 180) d -= 360; if (d < -180) d += 360; dragA = a;
