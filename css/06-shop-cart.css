@@ -180,7 +180,7 @@ body.co-on .fly{z-index:97}
 .gcur i::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid #121311;clip-path:inset(0 100% 0 0);opacity:0}
 .gcur.holding i::after{opacity:1;animation:gfill .3s linear forwards}
 @keyframes gfill{0%{clip-path:polygon(50% 50%,50% 0,50% 0,50% 0,50% 0,50% 0)}25%{clip-path:polygon(50% 50%,50% 0,100% 0,100% 0,100% 0,100% 0)}50%{clip-path:polygon(50% 50%,50% 0,100% 0,100% 100%,100% 100%,100% 100%)}75%{clip-path:polygon(50% 50%,50% 0,100% 0,100% 100%,0 100%,0 100%)}100%{clip-path:polygon(50% 50%,50% 0,100% 0,100% 100%,0 100%,0 0)}}
-.gcur b{display:none;transform:translateY(-50%);margin-left:-4px;background:#121311;color:var(--volt);font-family:'Space Mono','Heebo',monospace;font-size:11px;font-weight:700;letter-spacing:.12em;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.gcur b{display:none;position:absolute;left:0;top:0;transform:translate(-50%,-50%);margin:0;background:#121311;color:var(--volt);font-family:'Space Mono','Heebo',monospace;font-size:11px;font-weight:700;letter-spacing:.12em;padding:6px 10px;border-radius:999px;white-space:nowrap}
 body.dragging .gcur{opacity:0}
 .gcur.lab b{display:block}
 .gcur.lab:not(.cko) i{visibility:hidden}
