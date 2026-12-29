@@ -27,17 +27,20 @@
   window.startFall = () => {
   if (reduce){ speed = 0; img.style.transform = ''; bob.classList.add('landed'); window.syncClone && window.syncClone(); }
   else {
-    const D = 2800, t0 = performance.now();
+    // he falls, sinks a little past his spot as if landing on air, then drifts back up into the float
+    const D = 2700, S = 1500, SINK = 4.5, t0 = performance.now();
     let lastY = null;
     (function fall(now){
-      const t = Math.min(1, (now - t0) / D);
-      const e = 1 - Math.pow(1 - t, 4);
-      const y = -125 * (1 - e), rot = -24 * (1 - e);
+      const ms = now - t0;
+      let y, rot;
+      if (ms < D){ const u = ms / D, e = 1 - Math.pow(1 - u, 4); y = -125 + (125 + SINK) * e; rot = -24 + 27 * e; }
+      else { const u = Math.min(1, (ms - D) / S), e = (1 - Math.cos(Math.PI * u)) / 2; y = SINK * (1 - e); rot = 3 * (1 - e); }
+      const done = ms >= D + S;
       img.style.transform = 'translateY(' + y + 'vh) rotate(' + rot + 'deg)';
       const vy = lastY == null ? 0 : Math.abs(y - lastY); lastY = y;
       speed = Math.min(1, vy / 2.2);
       blurEl.setAttribute('stdDeviation', '0 ' + (Math.min(1, vy / 1.6) * 38).toFixed(1));
-      if (t < 1) requestAnimationFrame(fall);
+      if (!done) requestAnimationFrame(fall);
       else { blurEl.setAttribute('stdDeviation', '0 0'); img.style.filter = 'none'; speed = 0; bob.classList.add('landed'); window.syncClone && window.syncClone(); }
     })(t0);
   }
