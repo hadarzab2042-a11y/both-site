@@ -6,7 +6,10 @@
   const parts = Array.from({length: 140}, () => ({x: Math.random(), y: Math.random(), z: .3 + Math.random() * .7}));
   function size(){ const r = Math.min(devicePixelRatio || 1, 2); sky.width = sky.clientWidth * r; sky.height = sky.clientHeight * r; }
   size(); addEventListener('resize', size);
+  // the rushing air is drawn only while the opening is on screen; otherwise it naps and checks again 4 times a second
+  const skyOn = () => !document.hidden && !document.body.classList.contains('down') && !document.body.classList.contains('bs') && track.scrollLeft < innerWidth * .9;
   (function air(){
+    if (!skyOn()){ setTimeout(() => requestAnimationFrame(air), 250); return; }
     const W = sky.width, H = sky.height;
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = 'round';
@@ -18,8 +21,6 @@
       ctx.lineWidth = Math.max(1, 1.8 * p.z) * (W / (sky.clientWidth || 1));
       ctx.beginPath(); ctx.moveTo(p.x * W, p.y * H); ctx.lineTo(p.x * W, p.y * H + len); ctx.stroke();
     });
-    const mir = window.__skyMirror;
-    if (mir){ if (mir.width !== W || mir.height !== H){ mir.width = W; mir.height = H; } const mc = mir.getContext('2d'); mc.clearRect(0, 0, W, H); mc.drawImage(sky, 0, 0); }
     requestAnimationFrame(air);
   })();
   img.style.transform = 'translateY(-125vh) rotate(-24deg)';
@@ -55,18 +56,6 @@ function placeShoes(){
 function saveShoes(){ try { localStorage.setItem(SHOE_KEY, JSON.stringify(shoes)); } catch (e) {} }
 placeShoes();
 
-if (false) { // parked: the copy of the opening at the end of the strip
-  const orig = $('r-about'), c = orig.cloneNode(true);
-  c.removeAttribute('id'); c.classList.add('loopclone'); c.setAttribute('aria-hidden', 'true');
-  c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-  c.querySelectorAll('button').forEach(b => b.tabIndex = -1);
-  track.appendChild(c);
-  window.__skyMirror = c.querySelector('canvas');
-  const cf = c.querySelector('.faller'), cb = c.querySelector('.bob');
-  window.syncClone = () => { cf.style.transform = ''; cf.style.filter = 'none'; cb.classList.add('landed'); };
-  if (document.querySelector('.intro .bob.landed')) window.syncClone();
-  paintBg(); onScroll();
-}
 
 /* ---------- the gate: smoke, a sound question, then the smoke lifts ---------- */
 {

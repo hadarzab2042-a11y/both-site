@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const PHONE = matchMedia('(max-width: 760px)').matches;   // phone layout: every phone-only change checks this, so the desktop site never changes
 const track = $('track'), detail = $('detail'), bar = document.querySelector('.bar');
 const rooms = [...track.querySelectorAll('.room')];
-const order = ['merch']; // parked: 'after','idea' (see <template id="parked">)
+const order = ['merch']; // parked: 'after','idea' (see parked/parked.html)
 const names = {about:'LET’S WEAR BOTH', merch:'YOUR CART', runs:'SOUND', after:'THE AFTER', idea:'JOIN US'};
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let isDown = false, current = 'about', editing = false;
@@ -221,11 +221,14 @@ addEventListener('pointermove', e => {
   if (hoverRoom){ $('chaseT').textContent = names[hoverRoom]; $('chaseP').setAttribute('d', hoverRoom === 'about' ? 'M5 12h14M12 5l7 7-7 7' : 'M12 5v14M5 12l7 7 7-7'); }
 });
 document.addEventListener('pointerleave', () => { hoverRoom = null; chase.classList.remove('on'); });
-(function follow(){
+// the chaser only animates while it still has ground to cover, then rests until the mouse moves again
+let following = false;
+function follow(){
   cx += (mx - cx) * 0.16; cy += (my - cy) * 0.16;
   chase.style.left = cx + 'px'; chase.style.top = cy + 'px';
-  requestAnimationFrame(follow);
-})();
+  if (Math.abs(mx - cx) + Math.abs(my - cy) > 0.5) requestAnimationFrame(follow); else following = false;
+}
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !following){ following = true; requestAnimationFrame(follow); } }, {passive: true});
 
 /* ---------- going down into a category, and back up ---------- */
 let viaKey = false;
@@ -257,8 +260,9 @@ function openRoom(name){
   requestAnimationFrame(() => updateHeads());
   if (name === 'runs' && window.__soundInit && !window.__soundReady){ window.__soundReady = true; requestAnimationFrame(window.__soundInit); }
   setTimeout(() => { extendPage(); extendPage(); }, 50);
-  if (name === 'about') requestAnimationFrame(updateVenn);
-  if (name === 'after') requestAnimationFrame(updateRing);
+  // parked pages (see parked/): their scroll scenes only run when their code is loaded
+  if (name === 'about' && typeof updateVenn === 'function') requestAnimationFrame(updateVenn);
+  if (name === 'after' && typeof updateRing === 'function') requestAnimationFrame(updateRing);
   isDown = true; document.body.classList.add('down');
   detail.setAttribute('aria-hidden', 'false'); track.setAttribute('aria-hidden', 'true');
   chase.classList.remove('on');

@@ -1,3 +1,4 @@
+/* Parked: the Sound page (make your own playlist with the tempo ruler). Not loaded by the site; the songs it uses live in js/08-songs.js. */
 /* ---------- Sound: make your own playlist ---------- */
 {
   const ALB = {

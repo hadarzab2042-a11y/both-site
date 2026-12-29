@@ -104,7 +104,7 @@ function extendPage(){
     });
     page.appendChild(block);
     observeBeats();
-    if (name === 'about') updateVenn();
+    if (name === 'about' && typeof updateVenn === 'function') updateVenn();
   }
 }
 function trimPages(){ document.querySelectorAll('.detail-floor .rep').forEach(el => el.remove()); }

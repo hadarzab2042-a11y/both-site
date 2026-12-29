@@ -3,7 +3,8 @@
 .rs[hidden]{display:none}
 .rs::before{content:"";position:absolute;inset:0;background:#121311;opacity:0;transition:opacity .9s}
 .rs::after{content:"";position:absolute;inset:0;background:url(../assets/tattoo_bg.webp) repeat;background-size:auto 100vh;filter:invert(1);opacity:0;transition:opacity .9s .15s;pointer-events:none}
-.rs.on::before{opacity:1}.rs.on::after{opacity:.14}
+.rs.on::before{opacity:1}
+.rs.on::after{opacity:.14}
 .rs-rec{object-fit:contain;aspect-ratio:1;position:fixed;z-index:2;cursor:grab;touch-action:none;user-select:none;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6));transition:left .85s cubic-bezier(.65,0,.25,1),top .85s cubic-bezier(.65,0,.25,1),width .85s cubic-bezier(.65,0,.25,1),height .85s cubic-bezier(.65,0,.25,1)}
 .rs-rec.tw{transition-property:left,top,width,height,transform;transition-duration:1.1s;transition-timing-function:cubic-bezier(.65,0,.25,1)}
 .rs-rec:active{cursor:grabbing}
@@ -42,8 +43,6 @@
 .rs-step[hidden]{display:none}
 .rs-k{margin:0 0 22px;font:700 12px 'Space Mono','Heebo',monospace;letter-spacing:.16em;color:var(--volt)}
 .rs-k2{margin-top:0}
-.rs-nums b{display:block;font:900 clamp(80px,12vw,180px)/.85 'Archivo Black','Archivo',sans-serif;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
-.rs-nums span{display:block;margin-top:10px;font:700 12px 'Space Mono','Heebo',monospace;letter-spacing:.16em;color:#bdbeb9}
 .rs-act{display:flex;gap:12px;margin-top:40px}
 .rs-next,.rs-save{height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--volt);color:#121311;font:900 18px 'Archivo',sans-serif;text-transform:uppercase;cursor:pointer;transition:transform .2s}
 .rs-next:hover,.rs-save:hover{transform:scale(1.05)}

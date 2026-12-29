@@ -1,3 +1,5 @@
+/* Parked: the detail pages of About Both, The After and Join us (timeline, circles, ring, photo swap, sessions quiz).
+   Not loaded by the site. Uses $, detail and current from js/01-core.js. */
 /* ---------- timeline: dots light up and the line fills as you scroll down ---------- */
 const tl = $('tl'), fill = document.createElement('i'); fill.className = 'fill'; tl.prepend(fill);
 function tlEnd(){ const now = tl.querySelector('li.now'); return now ? now.offsetTop : tl.offsetHeight; }
@@ -206,14 +208,3 @@ detail.addEventListener('scroll', updateVenn, {passive:true});
 }
 
 document.addEventListener('click', e => { const a = e.target.closest('[data-bpm]'); if (a && window.__soundSet) window.__soundSet(+a.dataset.bpm); }, true);
-/* opening sizes: Wiz and the logo, set in the collage editor */
-{
-  // the logo itself is now shaped in the logo lab and saved as assets/logo_v3.webp
-  const K = 'both-open-sizes', root = document.documentElement;
-  let v = {wiz:85, lg:60}; /* Hadar's opening sizes */ try { Object.assign(v, JSON.parse(localStorage.getItem(K) || '{}')); } catch (e) {}
-  const apply = () => { root.style.setProperty('--wiz', v.wiz / 100); root.style.setProperty('--lg', v.lg / 100); $('vWiz').textContent = v.wiz + '%'; $('vLg').textContent = v.lg + '%'; $('eWiz').value = v.wiz; $('eLg').value = v.lg; };
-  const save = () => { try { localStorage.setItem(K, JSON.stringify(v)); } catch (e) {} };
-  $('eWiz').addEventListener('input', e => { v.wiz = +e.target.value; apply(); save(); });
-  $('eLg').addEventListener('input', e => { v.lg = +e.target.value; apply(); save(); });
-  apply();
-}
