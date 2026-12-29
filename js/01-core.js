@@ -1,5 +1,9 @@
 const $ = id => document.getElementById(id);
-const PHONE = matchMedia('(max-width: 760px)').matches;   // phone layout: every phone-only change checks this, so the desktop site never changes
+const PHONE = matchMedia('(max-width: 760px)').matches;
+// the layout baked into the site has an edition. When it changes, arrangements saved in a browser from an older edition
+// (collage, shoes, opening sizes) are dropped, so everyone sees the new layout instead of an old local copy.
+const SITE_EDITION = '2026-12-29b';
+try { if (localStorage.getItem('both-edition') !== SITE_EDITION){ ['both-collage-v1', 'both-collage-phone', 'both-shoes-v1', 'both-open-sizes'].forEach(k => localStorage.removeItem(k)); localStorage.setItem('both-edition', SITE_EDITION); } } catch (e) {}   // phone layout: every phone-only change checks this, so the desktop site never changes
 const track = $('track'), detail = $('detail'), bar = document.querySelector('.bar');
 const rooms = [...track.querySelectorAll('.room')];
 const order = ['merch']; // parked: 'after','idea' (see parked/parked.html)
