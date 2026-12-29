@@ -5,6 +5,8 @@ const rooms = [...track.querySelectorAll('.room')];
 const order = ['merch']; // parked: 'after','idea' (see parked/parked.html)
 const names = {about:'LET’S WEAR BOTH', merch:'YOUR CART', runs:'SOUND', after:'THE AFTER', idea:'JOIN US'};
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// how much a piece on the wall is tilted right now: its own tilt plus the slow drift (pieces fly from and back to exactly this)
+function tiltOf(el){ const m = (el.style.transform || '').match(/rotate\(([-\d.]+)deg\)/); return (m ? +m[1] : 0) + (parseFloat(getComputedStyle(el).rotate) || 0); }
 let isDown = false, current = 'about', editing = false;
 
 /* ---------- always start at the opening ---------- */

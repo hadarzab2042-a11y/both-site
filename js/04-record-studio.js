@@ -57,13 +57,15 @@
   document.body.appendChild($('rsToast'));
   const toast = t => { const el = $('rsToast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); };
   // the disc on the wall, as a square (its box is tall and narrow; the disc sits centred in it)
-  const discRect = el => { const b = (el.querySelector('.pa') || el).getBoundingClientRect(), d = Math.min(b.width, b.height); return {left: b.left + (b.width - d) / 2, top: b.top + (b.height - d) / 2, width: d, height: d}; };
+  // the picture's own (untilted) box, centred where it shows, and its tilt, so the record leaves and lands exactly on itself
+  const discRect = el => { const im = el.querySelector('.pa') || el, b = im.getBoundingClientRect(), d = Math.min(im.offsetWidth || b.width, im.offsetHeight || b.height); return {left: b.left + b.width / 2 - d / 2, top: b.top + b.height / 2 - d / 2, width: d, height: d, rot: tiltOf(el)}; };
   let onSaved = null;
   window.openStudio = (el, opts) => {
+    if (window.clearHover) window.clearHover();
     src = el; onSaved = opts && opts.onSave || null; const r = discRect(el), g = geo();
     rs.style.setProperty('--rsR', g.D / 2 + 'px');
-    Object.assign(rec.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'rotate(0deg)'});
-    rec.style.transition = 'none'; rec.classList.remove('tw');
+    Object.assign(rec.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'rotate(' + r.rot + 'deg)'});
+    rec.style.transition = 'none'; rec.classList.remove('tw'); rs.classList.remove('closing');
     el.classList.add('flying'); rs.hidden = false; document.body.classList.add('rs-on');
     const gc = document.querySelector('.gcur'); if (gc) gc.classList.remove('on', 'lab', 'cko');
     const M0 = opts && opts.mix !== undefined ? opts.mix : window.RECMIX;
@@ -80,9 +82,15 @@
   };
   function close(){
     if (!src) return; const r = discRect(src);
-    rs.classList.remove('on', 'ready', 'hinted'); clearTimeout(hintT); rec.style.transition = ''; rec.classList.add('tw');
-    Object.assign(rec.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'rotate(0deg)'});
-    setTimeout(() => { rs.hidden = true; document.body.classList.remove('rs-on'); src.classList.remove('flying'); src = null; rec.classList.remove('tw'); }, 860);
+    // the room, the words and the buttons go at once; only the record flies home, turning back to its own tilt
+    rs.classList.add('closing'); rs.classList.remove('on', 'ready', 'hinted'); clearTimeout(hintT); rec.style.transition = ''; rec.classList.add('tw');
+    const a = ((ang % 360) + 360) % 360, back = r.rot + (a > 180 ? 360 : 0);   // the short way round
+    rec.style.transition = 'none'; rec.style.transform = 'rotate(' + a + 'deg)'; void rec.offsetWidth; rec.style.transition = '';
+    Object.assign(rec.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'rotate(' + back + 'deg)'});
+    const el = src; let done = false;
+    const land = () => { if (done) return; done = true; rec.removeEventListener('transitionend', onEnd); rs.hidden = true; rs.classList.remove('closing'); document.body.classList.remove('rs-on'); el.classList.remove('flying'); if (src === el) src = null; rec.classList.remove('tw'); };
+    const onEnd = e => { if (e.target === rec && e.propertyName === 'left') land(); };
+    rec.addEventListener('transitionend', onEnd); setTimeout(land, 1250);
   }
   // turn the record: drag around its centre, or use the wheel
   let dragA = null;

@@ -76,3 +76,7 @@
 .rs-toast.on{opacity:1;transform:translate(-50%,-50%)}
 body.rs-on .bar,body.rs-on .logo,body.rs-on .sideb,body.rs-on .spk{opacity:0;pointer-events:none;transition:opacity .4s}
 .merch .c.prod.rec.mixed::after{content:"YOUR MIX";position:absolute;right:-6%;top:calc(50% - var(--slot,10vw) * .5);z-index:2;padding:4px 8px;border-radius:999px;background:var(--volt);color:#121311;font:700 9px 'Space Mono','Heebo',monospace;letter-spacing:.1em}
+
+/* closing: the room, the words and the buttons go at once; only the record flies back to the wall */
+.rs.closing::before,.rs.closing::after{transition:none!important;opacity:0!important}
+.rs.closing .rs-panel,.rs.closing .rs-x,.rs.closing .rs-hint{transition:none!important;opacity:0!important;visibility:hidden}

@@ -24,7 +24,12 @@
     let h = H * .56, w = h * ar; if (w > W * .42){ w = W * .42; h = w / ar; }
     return {left: (W - w) / 2, top: (H - h) / 2 + H * .02, width: w, height: h};
   }
-  const place = r => { fimg.style.left = r.left + 'px'; fimg.style.top = r.top + 'px'; fimg.style.width = r.width + 'px'; fimg.style.height = r.height + 'px'; };
+  const place = r => { fimg.style.left = r.left + 'px'; fimg.style.top = r.top + 'px'; fimg.style.width = r.width + 'px'; fimg.style.height = r.height + 'px'; fimg.style.transform = 'rotate(' + (r.rot || 0) + 'deg)'; };
+  // where a piece sits on the wall: the picture's own (untilted) box around its centre, and how much it is tilted right now
+  function wallBox(el){
+    const im = el.querySelector('.pa') || el, q = im.getBoundingClientRect(), w = im.offsetWidth || q.width, h = im.offsetHeight || q.height;
+    return {left: q.left + q.width / 2 - w / 2, top: q.top + q.height / 2 - h / 2, width: w, height: h, rot: tiltOf(el)};
+  }
   const alphaCache = {};
   function alphaOf(im){
     if (!im.naturalWidth) return null; const key = im.currentSrc || im.src; if (alphaCache[key]) return alphaCache[key];
@@ -78,7 +83,7 @@
   function openP(el){
     if (flyBusy) return; curP = el; const k = el.dataset.p, d = INFO[k] || {name: el.dataset.name, sizes:[], colors:[], q:''};
     const src0 = el.querySelector(el.dataset.one ? '.pa' : '.pb') || el.querySelector('.pa');
-    const start = (el.querySelector('.pa') || el).getBoundingClientRect();
+    const start = wallBox(el); if (window.clearHover) window.clearHover();
     $('flyN').textContent = d.name;
     // sizes are a choice now: the pick is what goes into the basket
     const szBox = $('flySz'); szBox.innerHTML = '';
@@ -103,9 +108,13 @@
   }
   function closeP(){
     if (!curP || flyBusy) return; flyBusy = true;
-    const el = curP, r = (el.querySelector('.pa') || el).getBoundingClientRect();
-    fly.classList.remove('lines', 'on'); place(r);
-    setTimeout(() => { fly.hidden = true; el.classList.remove('flying'); el.focus({preventScroll:true}); curP = null; flyBusy = false; if (el.classList.contains('co-it') && window.__coEdited) window.__coEdited(el); }, 600);
+    const el = curP;
+    // everything around the piece goes at once; only the piece itself flies home
+    fly.classList.add('closing'); fly.classList.remove('lines', 'on'); place(el.classList.contains('co-it') ? el.querySelector('img').getBoundingClientRect() : wallBox(el));
+    let done = false;
+    const land = () => { if (done) return; done = true; fimg.removeEventListener('transitionend', onEnd); fly.hidden = true; fly.classList.remove('closing'); el.classList.remove('flying'); el.focus({preventScroll:true}); curP = null; flyBusy = false; if (el.classList.contains('co-it') && window.__coEdited) window.__coEdited(el); };
+    const onEnd = e => { if (e.target === fimg && e.propertyName === 'left') land(); };
+    fimg.addEventListener('transitionend', onEnd); setTimeout(land, 760);
   }
   $('flyX').addEventListener('click', closeP);
   fly.addEventListener('click', e => { if (e.target === fly || e.target === $('flyLines')) closeP(); });
@@ -328,17 +337,29 @@
   }
   let hovEl = null;
   const setHov = p => { if (hovEl === p) return; if (hovEl){ hovEl.classList.remove('hov'); hovEl.dispatchEvent(new Event('piece-out')); } hovEl = p; if (p){ p.classList.add('hov'); p.dispatchEvent(new Event('piece-in')); } };
+  window.clearHover = () => { setHov(null); hintOff(); };   // a piece that opens lets go of its hover, so it comes back at rest
   function onPiece(el, x, y){
     const im = el.querySelector('.pa'); if (!im || !im.naturalWidth) return true;
     const r = im.getBoundingClientRect(), k = Math.min(r.width / im.naturalWidth, r.height / im.naturalHeight);
     const w = im.naturalWidth * k, h = im.naturalHeight * k, l = r.left + (r.width - w) / 2, t = r.top + (r.height - h) / 2;
     if (x < l || x > l + w || y < t || y > t + h) return false;
-    try {   // and not on its transparent parts
-      if (!onPiece.cv) onPiece.cv = document.createElement('canvas'), onPiece.cv.width = onPiece.cv.height = 1;
-      const g = onPiece.cv.getContext('2d', {willReadFrequently: true}); g.clearRect(0, 0, 1, 1);
-      g.drawImage(im, (x - l) / k, (y - t) / k, 1, 1, 0, 0, 1, 1);
-      return g.getImageData(0, 0, 1, 1).data[3] > 20;
-    } catch (err) { return true; }
+    // not on the empty margins around it, but the gaps inside its outline count (between the legs of the socks)
+    const S = spansOf(im); if (!S) return true;
+    const row = S.rows[Math.min(S.h - 1, Math.max(0, Math.floor((y - t) / h * S.h)))], cx = (x - l) / w * S.w;
+    return !!row && cx >= row[0] - 1 && cx <= row[1] + 1;
+  }
+  // for every row of a piece's picture: where its first and last solid pixels are (worked out once per picture)
+  const spanCache = {};
+  function spansOf(im){
+    const key = im.currentSrc || im.src; if (spanCache[key]) return spanCache[key];
+    try {
+      const k = Math.min(1, 160 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.max(1, Math.round(im.naturalWidth * k)), h = Math.max(1, Math.round(im.naturalHeight * k));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const g = cv.getContext('2d', {willReadFrequently: true}); g.drawImage(im, 0, 0, w, h);
+      const d = g.getImageData(0, 0, w, h).data, rows = [];
+      for (let yy = 0; yy < h; yy++){ let a = -1, b = -1; for (let xx = 0; xx < w; xx++) if (d[(yy * w + xx) * 4 + 3] > 20){ if (a < 0) a = xx; b = xx; } rows.push(a < 0 ? null : [a, b]); }
+      return spanCache[key] = {w, h, rows};
+    } catch (err) { return null; }
   }
   // first visit to the shop: after 5s one big green line explains how to buy, then it goes away
   {
