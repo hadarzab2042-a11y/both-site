@@ -81,15 +81,15 @@
     if (pa) pa.src = 'assets/' + c[2] + '.webp'; if (pb) pb.src = 'assets/' + (c[3] || c[2]) + '.webp';
   }
   /* pieces that turn once their details are open: a looping clip with its alpha stacked under the picture */
-  const SPIN = {shoe: {src:'assets/shoe360.mp4', w:720, h:528, box:[111, 7, 638, 512]}};   // the details picture is the clip's own first frame cut to this box, so the turn starts from exactly what is on screen
+  const SPIN = {shoe: {src:'assets/shoe360.mp4', half:'assets/shoe360_half.mp4', n:219, fps:24, w:720, h:528, box:[111, 7, 638, 512]}};   // the details picture is the clip's own first frame cut to this box, so the turn starts from exactly what is on screen
   let spin = null;
   function spinPrep(k){
     spinStop(); const S = SPIN[k]; if (!S) return;
-    // two copies of the clip hand over to each other at the end, so the turn never stalls on a loop restart
-    const mk = () => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = S.src; v.load(); return v; };
+    // two clips of the same turn, the second one starting half a turn later; both loop, and while one restarts the other one is on screen
+    const mk = src => { const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = src; v.load(); return v; };
     const cv = document.createElement('canvas'); cv.className = 'fly-spin'; cv.width = S.w; cv.height = S.h; cv.setAttribute('aria-hidden', 'true');
     const off = document.createElement('canvas'); off.width = S.w; off.height = S.h * 2;
-    spin = {k, S, vs: [mk(), mk()], on: 0, cv, g: cv.getContext('2d'), og: off.getContext('2d', {willReadFrequently: true}), out: null};
+    spin = {k, S, vs: [mk(S.src), mk(S.half)], cv, g: cv.getContext('2d'), og: off.getContext('2d', {willReadFrequently: true}), out: null};
     spin.out = spin.g.createImageData(S.w, S.h);
     fly.appendChild(cv);
   }
@@ -103,14 +103,24 @@
   }
   function spinGo(){
     if (!spin || spin.going) return; const s = spin; s.going = true; spinPlace();
-    const n = s.S.w * s.S.h * 4; let last = null, lastT = -1;
+    const [A, B] = s.vs, D = s.S.n / s.S.fps, OFF = Math.floor(s.S.n / 2) / s.S.fps, EDGE = 0.4;
+    const wrap = t => ((t % D) + D) % D, sd = (x, y) => wrap(x - y + D / 2) - D / 2, near = t => t < EDGE || t > D - EDGE;
+    const n = s.S.w * s.S.h * 4; let last = null, lastT = -1, useA = false;
+    // the hidden clip is kept in step by speeding it up or slowing it down a touch, never by a visible jump
+    const steer = (v, err) => { if (Math.abs(err) > 0.4 && !v.seeking) v.currentTime = wrap(v.currentTime - err); v.playbackRate = Math.min(1.2, Math.max(0.8, 1 - err * 1.5)); };
     const draw = () => {
       if (spin !== s) return;
-      let v = s.vs[s.on];
-      if (v.duration && (v.ended || v.currentTime >= v.duration - 0.03)){
-        const w = s.vs[1 - s.on]; w.currentTime = 0; w.play().catch(() => {}); s.on = 1 - s.on;
-        const old = v; old.pause(); setTimeout(() => { old.currentTime = 0; }, 60); v = w;
+      const ta = A.currentTime, tb = B.currentTime;
+      if (useA){
+        A.playbackRate = 1; const eB = sd(tb, ta - OFF);
+        if (!near(tb)) steer(B, eB);
+        if (near(ta) && !near(tb) && Math.abs(eB) < 0.03 && B.readyState >= 2) useA = false;   // A is about to restart: B takes over in the same pose
+      } else {
+        B.playbackRate = 1; const eA = sd(ta, tb + OFF);
+        if (!near(ta)) steer(A, eA);
+        if (!near(ta) && Math.abs(eA) < 0.03 && A.readyState >= 2) useA = true;   // A is past its restart and back in step
       }
+      const v = useA ? A : B;
       if (v.readyState >= 2 && (v !== last || v.currentTime !== lastT)){
         last = v; lastT = v.currentTime;
         s.og.drawImage(v, 0, 0); const d = s.og.getImageData(0, 0, s.S.w, s.S.h * 2).data, o = s.out.data;
@@ -120,7 +130,8 @@
       }
       requestAnimationFrame(draw);
     };
-    s.vs[0].play().then(draw, () => spinStop());
+    A.currentTime = 0; B.currentTime = wrap(-OFF);
+    Promise.all([A.play(), B.play()]).then(draw, () => spinStop());
   }
   function spinStop(){
     if (!spin) return; const s = spin; spin = null;
