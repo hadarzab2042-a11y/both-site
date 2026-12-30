@@ -18,8 +18,28 @@
 
   const fly = $('fly'), fimg = $('flyImg'); let curP = null, flyBusy = false; const chosen = {}, chosenC = {};
   const LONG = {S:'Small', M:'Medium', L:'Large'}, nm = z => LONG[z] || z;
+  // a picture cut off at an edge (a leg, a torso) runs off the screen at that edge instead of ending mid-air
+  function cutOf(img){
+    const A = alphaOf(img); if (!A) return '';
+    const row = y => { let n = 0; for (let x = 0; x < A.w; x++) if (A.d[(y * A.w + x) * 4 + 3] > 128) n++; return n / A.w; };
+    return row(0) > 0.15 ? 'top' : row(A.h - 1) > 0.15 ? 'bottom' : '';
+  }
   function boxFor(img){
-    const ar = (img.naturalWidth || 1) / (img.naturalHeight || 1), H = innerHeight, W = innerWidth;
+    const ar = (img.naturalWidth || 1) / (img.naturalHeight || 1), H = innerHeight, W = innerWidth, cut = cutOf(img);
+    delete fly.dataset.cut;
+    if (cut){
+      let h = H * (PHONE ? .55 : .92), w = h * ar; if (w > W * (PHONE ? .8 : .45)){ w = W * (PHONE ? .8 : .45); h = w / ar; }
+      const top = cut === 'top' ? -2 : H - h + 2;
+      fly.dataset.cut = cut;
+      if (PHONE) return {left: cut === 'top' ? W - w : (W - w) / 2, top, width: w, height: h};   // phone: a leg from above sits to the right of the name
+      if (!PHONE){   // keep clear of the words on either side
+        let half = w / 2;
+        fly.querySelectorAll('[data-l]').forEach(lb => { const r = lb.getBoundingClientRect(); if (!r.width || r.bottom < top || r.top > top + h) return;
+          half = Math.min(half, r.right < W / 2 ? W / 2 - r.right - 18 : r.left > W / 2 ? r.left - W / 2 - 18 : half); });
+        if (half * 2 < w){ w = Math.max(half * 2, W * .2); h = w / ar; }
+      }
+      return {left: (W - w) / 2, top: cut === 'top' ? -2 : H - h + 2, width: w, height: h};
+    }
     if (PHONE){ let w = W * .76, h = w / ar; if (h > H * .36){ h = H * .36; w = h * ar; } return {left: (W - w) / 2, top: H * .44 - h / 2, width: w, height: h}; }
     let h = H * .56, w = h * ar; if (w > W * .42){ w = W * .42; h = w / ar; }
     return {left: (W - w) / 2, top: (H - h) / 2 + H * .02, width: w, height: h};

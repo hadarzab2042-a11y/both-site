@@ -83,3 +83,6 @@
 .fly,.fly.on{transition:background .4s}
 .fly-img{filter:none}
 .fly-spin{filter:none}
+.fly[data-cut] .fl{z-index:2}   /* a picture that runs off the screen may pass behind the words, never over them */
+.fly[data-cut=bottom] .fl-size{top:20vh;bottom:auto}   /* a body rising from below: the choices move up under the name */
+.fly[data-cut=bottom] .fl-col{top:30vh;bottom:auto}
