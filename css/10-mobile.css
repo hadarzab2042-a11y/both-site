@@ -82,3 +82,4 @@
 .fly.on{background:rgba(255,255,255,.9);-webkit-backdrop-filter:none;backdrop-filter:none}
 .fly,.fly.on{transition:background .4s}
 .fly-img{filter:none}
+.fly-spin{filter:none}

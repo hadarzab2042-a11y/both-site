@@ -80,6 +80,45 @@
     if (!c || i === 0 || d.colors.length < 2){ [pa, pb].forEach(im => { if (im) im.src = im.dataset.src0; }); return; }
     if (pa) pa.src = 'assets/' + c[2] + '.webp'; if (pb) pb.src = 'assets/' + (c[3] || c[2]) + '.webp';
   }
+  /* pieces that turn once their details are open: a looping clip with its alpha stacked under the picture */
+  const SPIN = {shoe: {src:'assets/shoe360.mp4', w:720, h:528, box:[117, 10, 616, 503]}};   // box: the piece in the clip's first frame, matched to the still
+  let spin = null;
+  function spinPrep(k){
+    spinStop(); const S = SPIN[k]; if (!S) return;
+    const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = S.src;
+    const cv = document.createElement('canvas'); cv.className = 'fly-spin'; cv.width = S.w; cv.height = S.h; cv.setAttribute('aria-hidden', 'true');
+    const off = document.createElement('canvas'); off.width = S.w; off.height = S.h * 2;
+    spin = {k, S, v, cv, g: cv.getContext('2d'), og: off.getContext('2d', {willReadFrequently: true}), out: null};
+    spin.out = spin.g.createImageData(S.w, S.h);
+    fly.appendChild(cv); v.load();
+  }
+  function spinPlace(){
+    if (!spin) return;
+    const bb = fimg.getBoundingClientRect(), nw = fimg.naturalWidth || 1, nh = fimg.naturalHeight || 1, nk = Math.min(bb.width / nw, bb.height / nh);
+    const cw = nw * nk, ch = nh * nk, cx = bb.left + bb.width / 2, cy = bb.top + bb.height / 2, [x0, y0, x1, y1] = spin.S.box;
+    const k = Math.sqrt(cw / (x1 - x0) * ch / (y1 - y0)), st = spin.cv.style;
+    st.width = spin.S.w * k + 'px'; st.height = spin.S.h * k + 'px';
+    st.left = cx - (x0 + x1) / 2 * k + 'px'; st.top = cy - (y0 + y1) / 2 * k + 'px';
+  }
+  function spinGo(){
+    if (!spin || spin.going) return; const s = spin; s.going = true; spinPlace();
+    const n = s.S.w * s.S.h * 4;
+    const draw = () => {
+      if (spin !== s) return;
+      if (s.v.readyState >= 2){
+        s.og.drawImage(s.v, 0, 0); const d = s.og.getImageData(0, 0, s.S.w, s.S.h * 2).data, o = s.out.data;
+        for (let i = 0; i < n; i += 4){ o[i] = d[i]; o[i + 1] = d[i + 1]; o[i + 2] = d[i + 2]; o[i + 3] = d[n + i]; }
+        s.g.putImageData(s.out, 0, 0);
+        if (!s.shown){ s.shown = true; s.cv.classList.add('on'); fimg.classList.add('spinning'); }
+      }
+      if (s.v.requestVideoFrameCallback && !s.v.paused) s.v.requestVideoFrameCallback(draw); else requestAnimationFrame(draw);
+    };
+    s.v.play().then(draw, () => spinStop());
+  }
+  function spinStop(){
+    if (!spin) return; const s = spin; spin = null;
+    fimg.classList.remove('spinning'); s.cv.remove(); s.v.pause(); s.v.removeAttribute('src'); s.v.load();
+  }
   function openP(el){
     if (flyBusy) return; curP = el; const k = el.dataset.p, d = INFO[k] || {name: el.dataset.name, sizes:[], colors:[], q:''};
     const src0 = el.querySelector(el.dataset.one ? '.pa' : '.pb') || el.querySelector('.pa');
@@ -97,18 +136,19 @@
     const cbox = $('flyC'); cbox.innerHTML = '';
     const show = i => { chosenC[k] = i; const c = d.colors[i]; fimg.src = 'assets/' + (c ? c[2] : 'p_' + k + (el.dataset.one ? '_a' : '_b')) + '.webp'; paintWall(el, d, i); [...cbox.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); $('flyCn').textContent = c ? c[0] : ''; };
     d.colors.forEach(([n, sw], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'fdot'; b.style.background = sw; b.setAttribute('aria-label', n); b.addEventListener('click', () => show(i)); cbox.appendChild(b); });
+    spinPrep(k);
     fimg.alt = d.name; fimg.src = src0.getAttribute('src'); fly.classList.remove('on', 'lines'); fly.hidden = false; $('flyLines').innerHTML = '';
     fimg.style.transition = 'none'; place(start); el.classList.add('flying');
     const go = () => {
       void fimg.offsetWidth; fimg.style.transition = '';
       fly.classList.add('on'); place(boxFor(fimg)); show(Math.min(chosenC[k] || 0, Math.max(0, d.colors.length - 1)));
-      setTimeout(() => { drawLines(); fly.classList.add('lines'); $('flyX').focus(); }, 650);
+      setTimeout(() => { drawLines(); fly.classList.add('lines'); $('flyX').focus(); if (curP === el && !(chosenC[k] > 0)) spinGo(); }, 650);
     };
     if (fimg.complete && fimg.naturalWidth) requestAnimationFrame(go); else fimg.onload = () => { fimg.onload = null; requestAnimationFrame(go); };
   }
   function closeP(){
     if (!curP || flyBusy) return; flyBusy = true;
-    const el = curP;
+    const el = curP; spinStop();
     // everything around the piece goes at once; only the piece itself flies home
     fly.classList.add('closing'); fly.classList.remove('lines', 'on'); place(el.classList.contains('co-it') ? el.querySelector('img').getBoundingClientRect() : wallBox(el));
     let done = false;
@@ -130,7 +170,7 @@
     const cancel = () => { if (lp){ clearTimeout(lp.t); lp = null; } };
     addEventListener('pointerup', cancel, true); addEventListener('pointercancel', cancel, true);
     function grabFromDetails(x, y, id){
-      lp = null; if (!curP || flyBusy) return; const el = curP;
+      lp = null; if (!curP || flyBusy) return; const el = curP; spinStop();
       fly.hidden = true; fly.classList.remove('on', 'lines', 'closing'); el.classList.remove('flying'); curP = null; flyBusy = false;
       startDrag(el, x, y, id);
     }
@@ -139,7 +179,7 @@
   fly.addEventListener('click', e => { if (e.target === fly || e.target === $('flyLines')) closeP(); });
   fly.addEventListener('wheel', e => { e.stopPropagation(); e.preventDefault(); }, {passive:false});
   addEventListener('keydown', e => { if (!fly.hidden){ if (e.key === 'Escape') closeP(); e.stopPropagation(); } }, true);
-  addEventListener('resize', () => { if (!fly.hidden && curP){ place(boxFor(fimg)); drawLines(); } });
+  addEventListener('resize', () => { if (!fly.hidden && curP){ place(boxFor(fimg)); drawLines(); spinPlace(); } });
 
   /* the bag */
   let bag = []; try { localStorage.removeItem('both-bag'); } catch (e) {}   // every visit starts with an empty basket
