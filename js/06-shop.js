@@ -3,7 +3,7 @@
   const CHROME = 'linear-gradient(135deg,#fff,#9a9c96,#f4f5f2,#5d605a)';
   // colors: [name, swatch, image shown in the card]
   const INFO = {
-    shoe:    {name:'Both Space', sizes:['39','40','41','42','43','44','45'], colors:[['Liquid chrome', CHROME, 'p_shoe_a']], q:'I started running one day instead of walking. One step, and now every step lands somewhere new.'},
+    shoe:    {name:'Both Space', sizes:['39','40','41','42','43','44','45'], colors:[['Liquid chrome', CHROME, 'p_shoe_spin']], q:'I started running one day instead of walking. One step, and now every step lands somewhere new.'},
     sandal:  {name:'Both Flip Star', sizes:['39','40','41','42','43','44','45'], colors:[['Liquid chrome', CHROME, 'p_sandal_a']], q:'The run is done, the shine stays on. That’s the part nobody tells you about.'},
     slide:   {name:'Flip Star', sizes:['39','40','41','42','43','44','45'], colors:[['White', '#ffffff', 'p_slide_b']], q:'Feet up, phone down. You worked hard today, now let it go.'},
     lighter: {name:'Starlight', sizes:['One size'], colors:[['Volt', '#C8F023', 'p_lighter_b'], ['Orange', '#F07A1E', 'p_lighter_b_orange'], ['Purple', '#9A2BE0', 'p_lighter_b_purple']], q:'Every night ends the same way: a small spark, a slow exhale, and tomorrow I go again.'},
@@ -81,7 +81,7 @@
     if (pa) pa.src = 'assets/' + c[2] + '.webp'; if (pb) pb.src = 'assets/' + (c[3] || c[2]) + '.webp';
   }
   /* pieces that turn once their details are open: a looping clip with its alpha stacked under the picture */
-  const SPIN = {shoe: {src:'assets/shoe360.mp4', w:720, h:528, box:[117, 10, 616, 503]}};   // box: the piece in the clip's first frame, matched to the still
+  const SPIN = {shoe: {src:'assets/shoe360.mp4', w:720, h:528, box:[111, 7, 638, 512]}};   // the details picture is the clip's own first frame cut to this box, so the turn starts from exactly what is on screen
   let spin = null;
   function spinPrep(k){
     spinStop(); const S = SPIN[k]; if (!S) return;
