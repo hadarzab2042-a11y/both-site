@@ -81,7 +81,7 @@
     if (pa) pa.src = 'assets/' + c[2] + '.webp'; if (pb) pb.src = 'assets/' + (c[3] || c[2]) + '.webp';
   }
   /* pieces that turn once their details are open: a looping clip with its alpha stacked under the picture */
-  const SPIN = {shoe: {stream:'assets/shoe360.h264', codec:'avc1.64001f', src:'assets/shoe360.mp4', fps:24, w:720, h:528, box:[111, 7, 638, 512]}};   // the details picture is the clip's own first frame cut to this box, so the turn starts from exactly what is on screen
+  const SPIN = {shoe: {stream:'assets/shoe360.h264', codec:'avc1.64001f', src:'assets/shoe360.mp4', fps:24, w:720, h:528, rot:-9, ew:1440, eh:1056, box:[417, 246, 1063, 784]}};   // the turn starts at the angle of the shoe on the wall: tilted by rot, its first frame cut to box is the details picture
   let spin = null;
   // the clip's frames are decoded by the page itself and shown on its own clock, so the turn loops with no restart at all
   const streams = {};
@@ -106,12 +106,13 @@
     fly.appendChild(cv);
   }
   function spinPlace(){
-    if (!spin) return;
+    if (!spin) return; const S = spin.S;
     const bb = fimg.getBoundingClientRect(), nw = fimg.naturalWidth || 1, nh = fimg.naturalHeight || 1, nk = Math.min(bb.width / nw, bb.height / nh);
-    const cw = nw * nk, ch = nh * nk, cx = bb.left + bb.width / 2, cy = bb.top + bb.height / 2, [x0, y0, x1, y1] = spin.S.box;
-    const k = Math.sqrt(cw / (x1 - x0) * ch / (y1 - y0)), st = spin.cv.style;
-    st.width = spin.S.w * k + 'px'; st.height = spin.S.h * k + 'px';
-    st.left = cx - (x0 + x1) / 2 * k + 'px'; st.top = cy - (y0 + y1) / 2 * k + 'px';
+    const cw = nw * nk, ch = nh * nk, [x0, y0, x1] = S.box, k = cw / (x1 - x0), st = spin.cv.style;
+    // the picture is the first frame turned by rot and cut to box: put the clip's centre where the picture says, then turn it the same way
+    const mx = bb.left + bb.width / 2 - cw / 2 + ((S.ew || S.w) / 2 - x0) * k, my = bb.top + bb.height / 2 - ch / 2 + ((S.eh || S.h) / 2 - y0) * k;
+    st.width = S.w * k + 'px'; st.height = S.h * k + 'px'; st.left = mx - S.w * k / 2 + 'px'; st.top = my - S.h * k / 2 + 'px';
+    st.transform = S.rot ? 'rotate(' + S.rot + 'deg)' : '';
   }
   function spinPaint(s, src){
     const n = s.S.w * s.S.h * 4;
