@@ -102,7 +102,7 @@
   }
   /* pieces that turn once their details are open: a looping clip with its alpha stacked under the picture */
   const SPIN = {shoe: {stream:'assets/shoe360.h264', codec:'avc1.64001f', src:'assets/shoe360.mp4', fps:24, w:720, h:528, rot:-9, ew:1440, eh:1056, box:[417, 246, 1063, 784]},
-                sandal: {stream:'assets/sandal360.h264', codec:'avc1.640028', src:'assets/sandal360.mp4', fps:24, w:890, h:528, box:[42, 2, 819, 484]},
+                sandal: {stream:'assets/sandal360.h264', codec:'avc1.640028', src:'assets/sandal360.mp4', fps:24, w:890, h:528, box:[47, 0, 846, 498]},
                 lighter: {stream:'assets/lighter360.h264', codec:'avc1.64001f', src:'assets/lighter360.mp4', fps:24, w:344, h:840, box:[42, 11, 296, 840]},
                 'lighter:1': {stream:'assets/lighter360_orange.h264', codec:'avc1.64001f', src:'assets/lighter360_orange.mp4', fps:24, w:344, h:840, box:[42, 11, 296, 840]},
                 'lighter:2': {stream:'assets/lighter360_purple.h264', codec:'avc1.64001f', src:'assets/lighter360_purple.mp4', fps:24, w:344, h:840, box:[42, 11, 296, 840]}};   // 'piece:n' = the turn of colour n   // the turn starts at the angle of the shoe on the wall: tilted by rot, its first frame cut to box is the details picture
