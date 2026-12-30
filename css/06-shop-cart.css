@@ -261,8 +261,8 @@ body.dragging .gcur{opacity:0}
 @keyframes rring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(5.5)}}
 
 /* the piece in its details can be held and dragged straight to the basket */
-.fly-spin{position:fixed;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s ease;filter:drop-shadow(0 40px 50px rgba(0,0,0,.25))}
+.fly-spin{position:fixed;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s ease;filter:drop-shadow(0 40px 50px rgba(0,0,0,.25))}
 .fly-spin.on{opacity:1}
-.fly-img.spinning{opacity:0;transition:opacity .4s ease}
+.fly-img.spinning{opacity:0;transition:opacity .7s ease}
 .fly-img{cursor:grab;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .fly-img:active{cursor:grabbing}

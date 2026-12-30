@@ -85,12 +85,13 @@
   let spin = null;
   function spinPrep(k){
     spinStop(); const S = SPIN[k]; if (!S) return;
-    const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = S.src;
+    // two copies of the clip hand over to each other at the end, so the turn never stalls on a loop restart
+    const mk = () => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = S.src; v.load(); return v; };
     const cv = document.createElement('canvas'); cv.className = 'fly-spin'; cv.width = S.w; cv.height = S.h; cv.setAttribute('aria-hidden', 'true');
     const off = document.createElement('canvas'); off.width = S.w; off.height = S.h * 2;
-    spin = {k, S, v, cv, g: cv.getContext('2d'), og: off.getContext('2d', {willReadFrequently: true}), out: null};
+    spin = {k, S, vs: [mk(), mk()], on: 0, cv, g: cv.getContext('2d'), og: off.getContext('2d', {willReadFrequently: true}), out: null};
     spin.out = spin.g.createImageData(S.w, S.h);
-    fly.appendChild(cv); v.load();
+    fly.appendChild(cv);
   }
   function spinPlace(){
     if (!spin) return;
@@ -102,22 +103,28 @@
   }
   function spinGo(){
     if (!spin || spin.going) return; const s = spin; s.going = true; spinPlace();
-    const n = s.S.w * s.S.h * 4;
+    const n = s.S.w * s.S.h * 4; let last = null, lastT = -1;
     const draw = () => {
       if (spin !== s) return;
-      if (s.v.readyState >= 2){
-        s.og.drawImage(s.v, 0, 0); const d = s.og.getImageData(0, 0, s.S.w, s.S.h * 2).data, o = s.out.data;
+      let v = s.vs[s.on];
+      if (v.duration && (v.ended || v.currentTime >= v.duration - 0.03)){
+        const w = s.vs[1 - s.on]; w.currentTime = 0; w.play().catch(() => {}); s.on = 1 - s.on;
+        const old = v; old.pause(); setTimeout(() => { old.currentTime = 0; }, 60); v = w;
+      }
+      if (v.readyState >= 2 && (v !== last || v.currentTime !== lastT)){
+        last = v; lastT = v.currentTime;
+        s.og.drawImage(v, 0, 0); const d = s.og.getImageData(0, 0, s.S.w, s.S.h * 2).data, o = s.out.data;
         for (let i = 0; i < n; i += 4){ o[i] = d[i]; o[i + 1] = d[i + 1]; o[i + 2] = d[i + 2]; o[i + 3] = d[n + i]; }
         s.g.putImageData(s.out, 0, 0);
         if (!s.shown){ s.shown = true; s.cv.classList.add('on'); fimg.classList.add('spinning'); }
       }
-      if (s.v.requestVideoFrameCallback && !s.v.paused) s.v.requestVideoFrameCallback(draw); else requestAnimationFrame(draw);
+      requestAnimationFrame(draw);
     };
-    s.v.play().then(draw, () => spinStop());
+    s.vs[0].play().then(draw, () => spinStop());
   }
   function spinStop(){
     if (!spin) return; const s = spin; spin = null;
-    fimg.classList.remove('spinning'); s.cv.remove(); s.v.pause(); s.v.removeAttribute('src'); s.v.load();
+    fimg.classList.remove('spinning'); s.cv.remove(); s.vs.forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
   }
   function openP(el){
     if (flyBusy) return; curP = el; const k = el.dataset.p, d = INFO[k] || {name: el.dataset.name, sizes:[], colors:[], q:''};
