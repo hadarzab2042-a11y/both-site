@@ -6,7 +6,7 @@
     shoe:    {name:'Both Space', sizes:['39','40','41','42','43','44','45'], colors:[['Liquid chrome', CHROME, 'p_shoe_spin']], q:'I started running one day instead of walking. One step, and now every step lands somewhere new.'},
     sandal:  {name:'Both Flip Star', sizes:['39','40','41','42','43','44','45'], colors:[['Liquid chrome', CHROME, 'p_sandal_a']], q:'The run is done, the shine stays on. That’s the part nobody tells you about.'},
     slide:   {name:'Flip Star', sizes:['39','40','41','42','43','44','45'], colors:[['White', '#ffffff', 'p_slide_b']], q:'Feet up, phone down. You worked hard today, now let it go.'},
-    lighter: {name:'Starlight', sizes:['One size'], colors:[['Volt', '#C8F023', 'p_lighter_spin'], ['Orange', '#F07A1E', 'p_lighter_b_orange'], ['Purple', '#9A2BE0', 'p_lighter_b_purple']], q:'Every night ends the same way: a small spark, a slow exhale, and tomorrow I go again.'},
+    lighter: {name:'Starlight', sizes:['One size'], colors:[['Volt', '#C8F023', 'p_lighter_spin'], ['Orange', '#F07A1E', 'p_lighter_spin_orange'], ['Purple', '#9A2BE0', 'p_lighter_spin_purple']], q:'Every night ends the same way: a small spark, a slow exhale, and tomorrow I go again.'},
     jacket: {name:'Flame Track Jacket', sizes:['S','M','L','XL'], colors:[['Black flame', '#121311', 'p_jacket_a', 'p_jacket_b'], ['Volt flame', '#C8F023', 'p_jacket_volt_a', 'p_jacket_volt_b']], q:'Zip it up for the run, keep it on for the night. Same jacket, both sides of the day.'},
     knit: {name:'After Knit', sizes:['S','M','L','XL'], colors:[['Washed black', '#2a2b28', 'p_knit_a']], q:'Made for after. Worn in, frayed at the edges, the way the best nights are.'},
     bottle: {name:'Both Flask', sizes:['500 ml'], colors:[['Clear', '#ECEDEA', 'p_bottle_a']], q:'Work hard, play hard, drink water in between. It squeezes, it folds, it goes everywhere.'},
@@ -82,7 +82,9 @@
   }
   /* pieces that turn once their details are open: a looping clip with its alpha stacked under the picture */
   const SPIN = {shoe: {stream:'assets/shoe360.h264', codec:'avc1.64001f', src:'assets/shoe360.mp4', fps:24, w:720, h:528, rot:-9, ew:1440, eh:1056, box:[417, 246, 1063, 784]},
-                lighter: {stream:'assets/lighter360.h264', codec:'avc1.64001f', src:'assets/lighter360.mp4', fps:24, w:344, h:840, box:[42, 11, 296, 840]}};   // the turn starts at the angle of the shoe on the wall: tilted by rot, its first frame cut to box is the details picture
+                lighter: {stream:'assets/lighter360.h264', codec:'avc1.64001f', src:'assets/lighter360.mp4', fps:24, w:344, h:840, box:[42, 11, 296, 840]},
+                'lighter:1': {stream:'assets/lighter360_orange.h264', codec:'avc1.64001f', src:'assets/lighter360_orange.mp4', fps:24, w:344, h:840, box:[42, 11, 296, 840]},
+                'lighter:2': {stream:'assets/lighter360_purple.h264', codec:'avc1.64001f', src:'assets/lighter360_purple.mp4', fps:24, w:344, h:840, box:[42, 11, 296, 840]}};   // 'piece:n' = the turn of colour n   // the turn starts at the angle of the shoe on the wall: tilted by rot, its first frame cut to box is the details picture
   let spin = null;
   // the clip's frames are decoded by the page itself and shown on its own clock, so the turn loops with no restart at all
   const streams = {};
@@ -97,8 +99,9 @@
       return at.map((p, i) => d.subarray(p, i + 1 < at.length ? at[i + 1] : d.length));
     });
   }
+  const spinKey = k => (chosenC[k] > 0 ? k + ':' + chosenC[k] : k);
   function spinPrep(k){
-    spinStop(); const S = SPIN[k]; if (!S) return;
+    spinStop(); const S = SPIN[spinKey(k)]; if (!S) return;
     const cv = document.createElement('canvas'); cv.className = 'fly-spin'; cv.width = S.w; cv.height = S.h; cv.setAttribute('aria-hidden', 'true');
     const off = document.createElement('canvas'); off.width = S.w; off.height = S.h * 2;
     spin = {k, S, cv, g: cv.getContext('2d'), og: off.getContext('2d', {willReadFrequently: true}), out: null, q: [], cur: null};
@@ -180,8 +183,8 @@
     $('flyQ').textContent = d.q;
     const cbox = $('flyC'); cbox.innerHTML = '';
     const show = i => { chosenC[k] = i; const c = d.colors[i]; fimg.src = 'assets/' + (c ? c[2] : 'p_' + k + (el.dataset.one ? '_a' : '_b')) + '.webp'; paintWall(el, d, i); [...cbox.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); $('flyCn').textContent = c ? c[0] : '';
-      // only the first colour has a turning clip: another colour shows its still, and coming back turns again
-      if (SPIN[k] && curP === el){ if (i > 0) spinStop(); else if (fly.classList.contains('lines') && !spin) (fimg.decode ? fimg.decode() : Promise.resolve()).catch(() => {}).then(() => { if (curP === el && !(chosenC[k] > 0) && !spin){ spinPrep(k); spinGo(); } }); }
+      // each colour has its own turn: swap to it from that colour's first frame
+      if (SPIN[k] && curP === el && fly.classList.contains('lines')){ spinStop(); if (SPIN[spinKey(k)]) (fimg.decode ? fimg.decode() : Promise.resolve()).catch(() => {}).then(() => { if (curP === el && chosenC[k] === i && !spin){ spinPrep(k); spinGo(); } }); }
     };
     d.colors.forEach(([n, sw], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'fdot'; b.style.background = sw; b.setAttribute('aria-label', n); b.addEventListener('click', () => show(i)); cbox.appendChild(b); });
     spinPrep(k);
@@ -190,7 +193,7 @@
     const go = () => {
       void fimg.offsetWidth; fimg.style.transition = '';
       fly.classList.add('on'); place(boxFor(fimg)); show(Math.min(chosenC[k] || 0, Math.max(0, d.colors.length - 1)));
-      setTimeout(() => { drawLines(); fly.classList.add('lines'); $('flyX').focus(); if (curP === el && !(chosenC[k] > 0)) spinGo(); }, 650);
+      setTimeout(() => { drawLines(); fly.classList.add('lines'); $('flyX').focus(); if (curP === el) spinGo(); }, 650);
     };
     if (fimg.complete && fimg.naturalWidth) requestAnimationFrame(go); else fimg.onload = () => { fimg.onload = null; requestAnimationFrame(go); };
   }
