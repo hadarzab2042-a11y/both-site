@@ -86,12 +86,15 @@
   // the clip's frames are decoded by the page itself and shown on its own clock, so the turn loops with no restart at all
   const streams = {};
   function loadStream(S){
-    if (!streams[S.stream]) streams[S.stream] = fetch(S.stream).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(buf => {
+    if (streams[S.stream]) return streams[S.stream];
+    // a .js clip carries its frames as text, for hosts that only serve pages and scripts
+    const get = /\.js$/.test(S.stream) ? new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = S.stream; sc.onerror = no; sc.onload = () => { const t = atob((window.__clips || {})[S.stream] || ''), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); t.length ? ok(a.buffer) : no(); }; document.head.appendChild(sc); })
+      : fetch(S.stream).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); });
+    return streams[S.stream] = get.then(buf => {
       const d = new Uint8Array(buf), at = [];
       for (let i = 0; i + 4 < d.length; i++) if (d[i] === 0 && d[i + 1] === 0 && d[i + 2] === 0 && d[i + 3] === 1 && (d[i + 4] & 31) === 9) at.push(i);
       return at.map((p, i) => d.subarray(p, i + 1 < at.length ? at[i + 1] : d.length));
     });
-    return streams[S.stream];
   }
   function spinPrep(k){
     spinStop(); const S = SPIN[k]; if (!S) return;
