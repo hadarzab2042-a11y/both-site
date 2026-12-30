@@ -4,7 +4,7 @@
   // colors: [name, swatch, image shown in the card]
   const INFO = {
     shoe:    {name:'Both Space', sizes:['39','40','41','42','43','44','45'], colors:[['Liquid chrome', CHROME, 'p_shoe_spin']], q:'I started running one day instead of walking. One step, and now every step lands somewhere new.'},
-    sandal:  {name:'Both Flip Star', sizes:['39','40','41','42','43','44','45'], colors:[['Liquid chrome', CHROME, 'p_sandal_a']], q:'The run is done, the shine stays on. That’s the part nobody tells you about.'},
+    sandal:  {name:'Both Flip Star', sizes:['39','40','41','42','43','44','45'], colors:[['Liquid chrome', CHROME, 'p_sandal_spin']], q:'The run is done, the shine stays on. That’s the part nobody tells you about.'},
     slide:   {name:'Flip Star', sizes:['39','40','41','42','43','44','45'], colors:[['White', '#ffffff', 'p_slide_b']], q:'Feet up, phone down. You worked hard today, now let it go.'},
     lighter: {name:'Starlight', sizes:['One size'], colors:[['Volt', '#C8F023', 'p_lighter_spin'], ['Orange', '#F07A1E', 'p_lighter_spin_orange'], ['Purple', '#9A2BE0', 'p_lighter_spin_purple']], q:'Every night ends the same way: a small spark, a slow exhale, and tomorrow I go again.'},
     jacket: {name:'Flame Track Jacket', sizes:['S','M','L','XL'], colors:[['Black flame', '#121311', 'p_jacket_a', 'p_jacket_b'], ['Volt flame', '#C8F023', 'p_jacket_volt_a', 'p_jacket_volt_b']], q:'Zip it up for the run, keep it on for the night. Same jacket, both sides of the day.'},
@@ -102,6 +102,7 @@
   }
   /* pieces that turn once their details are open: a looping clip with its alpha stacked under the picture */
   const SPIN = {shoe: {stream:'assets/shoe360.h264', codec:'avc1.64001f', src:'assets/shoe360.mp4', fps:24, w:720, h:528, rot:-9, ew:1440, eh:1056, box:[417, 246, 1063, 784]},
+                sandal: {stream:'assets/sandal360.h264', codec:'avc1.640028', src:'assets/sandal360.mp4', fps:24, w:890, h:528, box:[42, 2, 819, 484]},
                 lighter: {stream:'assets/lighter360.h264', codec:'avc1.64001f', src:'assets/lighter360.mp4', fps:24, w:344, h:840, box:[42, 11, 296, 840]},
                 'lighter:1': {stream:'assets/lighter360_orange.h264', codec:'avc1.64001f', src:'assets/lighter360_orange.mp4', fps:24, w:344, h:840, box:[42, 11, 296, 840]},
                 'lighter:2': {stream:'assets/lighter360_purple.h264', codec:'avc1.64001f', src:'assets/lighter360_purple.mp4', fps:24, w:344, h:840, box:[42, 11, 296, 840]}};   // 'piece:n' = the turn of colour n   // the turn starts at the angle of the shoe on the wall: tilted by rot, its first frame cut to box is the details picture
