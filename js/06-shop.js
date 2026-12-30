@@ -81,16 +81,25 @@
     if (pa) pa.src = 'assets/' + c[2] + '.webp'; if (pb) pb.src = 'assets/' + (c[3] || c[2]) + '.webp';
   }
   /* pieces that turn once their details are open: a looping clip with its alpha stacked under the picture */
-  const SPIN = {shoe: {src:'assets/shoe360.mp4', half:'assets/shoe360_half.mp4', n:219, fps:24, w:720, h:528, box:[111, 7, 638, 512]}};   // the details picture is the clip's own first frame cut to this box, so the turn starts from exactly what is on screen
+  const SPIN = {shoe: {stream:'assets/shoe360.h264', codec:'avc1.64001f', src:'assets/shoe360.mp4', fps:24, w:720, h:528, box:[111, 7, 638, 512]}};   // the details picture is the clip's own first frame cut to this box, so the turn starts from exactly what is on screen
   let spin = null;
+  // the clip's frames are decoded by the page itself and shown on its own clock, so the turn loops with no restart at all
+  const streams = {};
+  function loadStream(S){
+    if (!streams[S.stream]) streams[S.stream] = fetch(S.stream).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(buf => {
+      const d = new Uint8Array(buf), at = [];
+      for (let i = 0; i + 4 < d.length; i++) if (d[i] === 0 && d[i + 1] === 0 && d[i + 2] === 0 && d[i + 3] === 1 && (d[i + 4] & 31) === 9) at.push(i);
+      return at.map((p, i) => d.subarray(p, i + 1 < at.length ? at[i + 1] : d.length));
+    });
+    return streams[S.stream];
+  }
   function spinPrep(k){
     spinStop(); const S = SPIN[k]; if (!S) return;
-    // two clips of the same turn, the second one starting half a turn later; both loop, and while one restarts the other one is on screen
-    const mk = src => { const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = src; v.load(); return v; };
     const cv = document.createElement('canvas'); cv.className = 'fly-spin'; cv.width = S.w; cv.height = S.h; cv.setAttribute('aria-hidden', 'true');
     const off = document.createElement('canvas'); off.width = S.w; off.height = S.h * 2;
-    spin = {k, S, vs: [mk(S.src), mk(S.half)], cv, g: cv.getContext('2d'), og: off.getContext('2d', {willReadFrequently: true}), out: null};
+    spin = {k, S, cv, g: cv.getContext('2d'), og: off.getContext('2d', {willReadFrequently: true}), out: null, q: [], cur: null};
     spin.out = spin.g.createImageData(S.w, S.h);
+    if (window.VideoDecoder) loadStream(S).catch(() => {});
     fly.appendChild(cv);
   }
   function spinPlace(){
@@ -101,41 +110,54 @@
     st.width = spin.S.w * k + 'px'; st.height = spin.S.h * k + 'px';
     st.left = cx - (x0 + x1) / 2 * k + 'px'; st.top = cy - (y0 + y1) / 2 * k + 'px';
   }
+  function spinPaint(s, src){
+    const n = s.S.w * s.S.h * 4;
+    s.og.drawImage(src, 0, 0, s.S.w, s.S.h * 2); const d = s.og.getImageData(0, 0, s.S.w, s.S.h * 2).data, o = s.out.data;
+    for (let i = 0; i < n; i += 4){ o[i] = d[i]; o[i + 1] = d[i + 1]; o[i + 2] = d[i + 2]; o[i + 3] = d[n + i]; }
+    s.g.putImageData(s.out, 0, 0);
+    if (!s.shown){ s.shown = true; s.cv.classList.add('on'); fimg.classList.add('spinning'); }
+  }
   function spinGo(){
     if (!spin || spin.going) return; const s = spin; s.going = true; spinPlace();
-    const [A, B] = s.vs, D = s.S.n / s.S.fps, OFF = Math.floor(s.S.n / 2) / s.S.fps, EDGE = 0.4;
-    const wrap = t => ((t % D) + D) % D, sd = (x, y) => wrap(x - y + D / 2) - D / 2, near = t => t < EDGE || t > D - EDGE;
-    const n = s.S.w * s.S.h * 4; let last = null, lastT = -1, useA = false;
-    // the hidden clip is kept in step by speeding it up or slowing it down a touch, never by a visible jump
-    const steer = (v, err) => { if (Math.abs(err) > 0.4 && !v.seeking) v.currentTime = wrap(v.currentTime - err); v.playbackRate = Math.min(1.2, Math.max(0.8, 1 - err * 1.5)); };
-    const draw = () => {
+    if (window.VideoDecoder) spinDecode(s); else spinVideo(s);
+  }
+  function spinDecode(s){
+    const S = s.S, step = 1000 / S.fps;
+    loadStream(S).then(aus => {
       if (spin !== s) return;
-      const ta = A.currentTime, tb = B.currentTime;
-      if (useA){
-        A.playbackRate = 1; const eB = sd(tb, ta - OFF);
-        if (!near(tb)) steer(B, eB);
-        if (near(ta) && !near(tb) && Math.abs(eB) < 0.03 && B.readyState >= 2) useA = false;   // A is about to restart: B takes over in the same pose
-      } else {
-        B.playbackRate = 1; const eA = sd(ta, tb + OFF);
-        if (!near(ta)) steer(A, eA);
-        if (!near(ta) && Math.abs(eA) < 0.03 && A.readyState >= 2) useA = true;   // A is past its restart and back in step
-      }
-      const v = useA ? A : B;
-      if (v.readyState >= 2 && (v !== last || v.currentTime !== lastT)){
-        last = v; lastT = v.currentTime;
-        s.og.drawImage(v, 0, 0); const d = s.og.getImageData(0, 0, s.S.w, s.S.h * 2).data, o = s.out.data;
-        for (let i = 0; i < n; i += 4){ o[i] = d[i]; o[i + 1] = d[i + 1]; o[i + 2] = d[i + 2]; o[i + 3] = d[n + i]; }
-        s.g.putImageData(s.out, 0, 0);
-        if (!s.shown){ s.shown = true; s.cv.classList.add('on'); fimg.classList.add('spinning'); }
-      }
-      requestAnimationFrame(draw);
-    };
-    A.currentTime = 0; B.currentTime = wrap(-OFF);
-    Promise.all([A.play(), B.play()]).then(draw, () => spinStop());
+      let fed = 0, t0 = null, shown = -1;
+      const dec = s.dec = new VideoDecoder({output: f => { if (spin === s) s.q.push(f); else f.close(); }, error: () => { if (spin === s){ s.dec = null; spinVideo(s); } }});
+      dec.configure({codec: S.codec, optimizeForLatency: true});
+      // keep a few frames ready; after the last one the first one follows, fed again as if the clip never ended
+      const feed = () => { while (s.dec === dec && dec.state === 'configured' && dec.decodeQueueSize < 3 && s.q.length + dec.decodeQueueSize < 8){ const i = fed % aus.length; dec.decode(new EncodedVideoChunk({type: i === 0 ? 'key' : 'delta', timestamp: Math.round(fed * 1e6 / S.fps), data: aus[i]})); fed++; } };
+      const tick = now => {
+        if (spin !== s || s.dec !== dec) return;
+        feed();
+        if (t0 === null && s.q.length) t0 = now;
+        if (t0 !== null){
+          let want = Math.floor((now - t0) / step);
+          if (want - shown > 2){ t0 += (want - shown - 1) * step; want = shown + 1; }   // if the machine falls behind, slow down a hair rather than jump
+          let got = null;
+          while (shown < want && s.q.length){ if (got) got.close(); got = s.q.shift(); shown++; }
+          if (got){ if (s.cur) s.cur.close(); s.cur = got; spinPaint(s, got); }
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, () => { if (spin === s) spinVideo(s); });
+  }
+  function spinVideo(s){   // browsers without a decoder of their own: a plain looping video
+    const v = s.v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.src = s.S.src;
+    let lastT = -1;
+    const draw = () => { if (spin !== s) return; if (v.readyState >= 2 && v.currentTime !== lastT){ lastT = v.currentTime; spinPaint(s, v); } requestAnimationFrame(draw); };
+    v.play().then(draw, () => spinStop());
   }
   function spinStop(){
     if (!spin) return; const s = spin; spin = null;
-    fimg.classList.remove('spinning'); s.cv.remove(); s.vs.forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
+    fimg.classList.remove('spinning'); s.cv.remove();
+    if (s.dec){ try { s.dec.close(); } catch (e) {} s.dec = null; }
+    s.q.forEach(f => f.close()); s.q = []; if (s.cur){ s.cur.close(); s.cur = null; }
+    if (s.v){ s.v.pause(); s.v.removeAttribute('src'); s.v.load(); }
   }
   function openP(el){
     if (flyBusy) return; curP = el; const k = el.dataset.p, d = INFO[k] || {name: el.dataset.name, sizes:[], colors:[], q:''};
